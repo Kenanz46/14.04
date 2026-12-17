@@ -3,83 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>wobkot — Matrix Theme</title>
+    <title>wobkot // Matrix Edition</title>
     <link rel="stylesheet" href="style.css" />
-    <style>
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-        overflow: hidden;
-        background-color: #131416;
-      }
-
-      /* خلفية المصفوفة خلف الكونسول */
-      .matrix-bg {
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        overflow: hidden;
-        opacity: 0.45;
-      }
-
-      /* الشعار الدائري الثابت في الزاوية */
-      .rabbit-trigger {
-        position: fixed;
-        top: 14px;
-        right: 14px;
-        z-index: 3;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        outline: none;
-      }
-
-      .corner-badge {
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 1px solid rgba(0, 255, 102, 0.45);
-      }
-
-      .rabbit-whisper {
-        font-family: 'Lucida Console', 'Courier New', 'Menlo';
-        font-size: 11px;
-        color: #7dffb0;
-        opacity: 0;
-        transition: opacity 0.25s ease;
-        pointer-events: none;
-      }
-
-      .rabbit-trigger:hover .rabbit-whisper,
-      .rabbit-trigger:focus .rabbit-whisper {
-        opacity: 1;
-      }
-
-      /* كونسول السجلات فوق الخلفية */
-      #console {
-        position: relative;
-        z-index: 2;
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        padding: 20px;
-        padding-right: 70px;
-        font-size: 12px;
-        overflow: auto;
-        box-sizing: border-box;
-        font-family: 'Lucida Console', 'Courier New', 'Menlo';
-        background-color: rgba(19, 20, 22, 0.72);
-        color: #c1c2c5;
-      }
-    </style>
     <script src="src/main.js" defer></script>
   </head>
-  <body>
+  <body class="standby-mode">
+    <!-- صوت الخلفية الاختياري -->
     <audio id="bgAudio" src="ambience.mp3" autoplay loop preload="auto"></audio>
 
+    <!-- خلفية المصفوفة (Matrix Digital Rain) -->
     <div class="matrix-bg" aria-hidden="true">
       <span class="matrix-stream s1">アイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモヤユヨラリルレロワンアイウエオカキクケコ</span>
       <span class="matrix-stream s2">カキクケコタチツテトハヒフヘホヤユヨワンアイウエオサシスセソナニハヒフヘホマミムメモラリルレロカキクケコ</span>
@@ -97,27 +29,62 @@
       <span class="matrix-stream s14">ハヒフヘホヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロハヒフヘホ</span>
     </div>
 
+    <!-- شريط ترويسة علوي خفيف -->
+    <header class="top-status-bar">
+      <div class="status-left">WOBKOT // EXPLOIT HOST</div>
+      <div class="status-right">
+        <span class="badge">[ LINK: READY ]</span>
+        <span class="badge">[ VERBOSE: ON ]</span>
+      </div>
+    </header>
+
+    <!-- بطاقة الدخول (Breach Dashboard) -->
+    <div id="breachCard" class="breach-container">
+      <div class="card-inner">
+        <div class="card-header">
+          <span class="glitch-text">WOBKOT // SYSTEM CONSOLE</span>
+          <div class="sub-header">READY TO ENGAGE • STANDBY STATUS</div>
+        </div>
+
+        <div class="button-wrapper">
+          <button id="breachBtn" class="breach-btn" onclick="trigger_breach()">
+            <span class="chevrons">&gt;&gt;&gt;</span>
+            <span class="btn-text">BREACH // START</span>
+            <span class="chevrons">&lt;&lt;&lt;</span>
+          </button>
+        </div>
+
+        <div class="card-footer">
+          <div class="manual-notice">[ MANUAL TRIGGER • PRESS TO INITIATE EXPLOIT SEQUENCE ]</div>
+          <div class="meta-info">
+            <span>FW SELECT: AUTO</span>
+            <span>TARGET: USERLAND // KERNEL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الكونسول (يبدأ مخفياً أو خلف البطاقة، ثم يظهر بملء الشاشة) -->
+    <pre id="console" class="hidden-console"></pre>
+
+    <!-- الأرنب الأبيض في الزاوية السفلية -->
     <div class="rabbit-trigger" tabindex="0">
       <img class="corner-badge" src="img.jpg" alt="" aria-hidden="true" />
       <span class="rabbit-whisper">Follow the white rabbit.</span>
     </div>
 
-    <pre id="console"></pre>
-
     <script>
+      // تشغيل الصوت عند أول تفاعل
       (function () {
         const audio = document.getElementById('bgAudio');
         if (!audio) return;
-
         const unlockEvents = ['pointerdown', 'keydown', 'touchstart'];
         let started = false;
-
         function detach() {
           for (let i = 0; i < unlockEvents.length; i++) {
             window.removeEventListener(unlockEvents[i], tryPlay);
           }
         }
-
         function tryPlay() {
           if (started) return;
           audio.loop = true;
@@ -132,12 +99,44 @@
             detach();
           }
         }
-
         tryPlay();
         for (let i = 0; i < unlockEvents.length; i++) {
           window.addEventListener(unlockEvents[i], tryPlay, { passive: true });
         }
       })();
+
+      // دالة تشغيل الـ Breach عند الضغط
+      async function trigger_breach() {
+        const btn = document.getElementById('breachBtn');
+        const card = document.getElementById('breachCard');
+        const consoleEl = document.getElementById('console');
+        if (!btn || btn.disabled) return;
+
+        btn.disabled = true;
+        btn.classList.add('is-breaching');
+        card.classList.add('is-collapsing');
+
+        setTimeout(async () => {
+          card.style.display = 'none';
+          document.body.classList.remove('standby-mode');
+          document.body.classList.add('active-console-mode');
+          consoleEl.classList.remove('hidden-console');
+          consoleEl.classList.add('visible-console');
+
+          // استدعاء دالة main() الموجودة في main.js
+          if (typeof main === 'function') {
+            try {
+              await main();
+            } catch (err) {
+              if (typeof logger !== 'undefined') {
+                logger.error(err);
+              } else {
+                console.error(err);
+              }
+            }
+          }
+        }, 650);
+      }
     </script>
   </body>
 </html>
