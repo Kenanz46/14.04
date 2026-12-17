@@ -14,7 +14,7 @@ body {
 }
 
 /* ==========================================================================
-   2. خلفية المصفوفة - تبديل 3 إحداثيات بداية ونهاية + تغيير الرمز بكل دورة
+   2. خلفية المصفوفة - شيفت عامودي فقط مع 3 نقاط بداية و3 نقاط نهاية (GPU)
    ========================================================================== */
 .matrix-bg {
   position: fixed;
@@ -25,61 +25,60 @@ body {
   pointer-events: none;
 }
 
-.matrix-glyph {
+.matrix-col {
   position: fixed;
   top: 0;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.matrix-cell {
+  position: absolute;
   left: 0;
+  top: 0;
   line-height: 1;
   font-weight: 700;
   color: #00e639;
   opacity: 0;
-  transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0);
+  transform: translate3d(0, var(--y-start, 0px), 0);
   will-change: transform, opacity;
-  animation-name: glyphShiftCycle;
+  animation-name: glyphVerticalShift;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-.matrix-glyph.bright {
+.matrix-cell.bright {
   color: #b8ffca;
 }
 
-.matrix-glyph.dim {
+.matrix-cell.dim {
   color: #007d1f;
 }
 
-@keyframes glyphShiftCycle {
+@keyframes glyphVerticalShift {
   0% {
     opacity: 0;
-    transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0);
+    transform: translate3d(0, var(--y-start, 0px), 0);
   }
   20% {
-    opacity: var(--gop, 0.75);
-    transform: translate3d(
-      calc(var(--sx, 0px) + ((var(--ex, 0px) - var(--sx, 0px)) * 0.25)),
-      calc(var(--sy, 0px) + ((var(--ey, 60px) - var(--sy, 0px)) * 0.25)),
-      0
-    );
+    opacity: var(--cell-op, 0.75);
+    transform: translate3d(0, calc(var(--y-start, 0px) + (var(--y-end, 80px) - var(--y-start, 0px)) * 0.25), 0);
   }
   65% {
-    opacity: var(--gop, 0.75);
-    transform: translate3d(
-      calc(var(--sx, 0px) + ((var(--ex, 0px) - var(--sx, 0px)) * 0.75)),
-      calc(var(--sy, 0px) + ((var(--ey, 60px) - var(--sy, 0px)) * 0.75)),
-      0
-    );
+    opacity: var(--cell-op, 0.75);
+    transform: translate3d(0, calc(var(--y-start, 0px) + (var(--y-end, 80px) - var(--y-start, 0px)) * 0.72), 0);
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--ex, 0px), var(--ey, 60px), 0);
+    transform: translate3d(0, var(--y-end, 80px), 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .matrix-glyph {
+  .matrix-cell {
     animation: none;
     opacity: 0.25;
-    transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0);
+    transform: translate3d(0, var(--y-start, 0px), 0);
   }
 }
 
