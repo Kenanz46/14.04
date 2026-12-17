@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>wobkot — Matrix Theme</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background-color: #131416;
+      }
+
+      /* خلفية المصفوفة خلف الكونسول */
+      .matrix-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        opacity: 0.45;
+      }
+
+      /* الشعار الدائري الثابت في الزاوية */
+      .rabbit-trigger {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        outline: none;
+      }
+
+      .corner-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid rgba(0, 255, 102, 0.45);
+      }
+
+      .rabbit-whisper {
+        font-family: 'Lucida Console', 'Courier New', 'Menlo';
+        font-size: 11px;
+        color: #7dffb0;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+      }
+
+      .rabbit-trigger:hover .rabbit-whisper,
+      .rabbit-trigger:focus .rabbit-whisper {
+        opacity: 1;
+      }
+
+      /* كونسول السجلات فوق الخلفية */
+      #console {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 20px;
+        padding-right: 70px;
+        font-size: 12px;
+        overflow: auto;
+        box-sizing: border-box;
+        font-family: 'Lucida Console', 'Courier New', 'Menlo';
+        background-color: rgba(19, 20, 22, 0.72);
+        color: #c1c2c5;
+      }
+    </style>
+    <script src="src/main.js" defer></script>
+  </head>
+  <body>
+    <audio id="bgAudio" src="ambience.mp3" autoplay loop preload="auto"></audio>
+
+    <div class="matrix-bg" aria-hidden="true">
+      <span class="matrix-stream s1">アイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモヤユヨラリルレロワンアイウエオカキクケコ</span>
+      <span class="matrix-stream s2">カキクケコタチツテトハヒフヘホヤユヨワンアイウエオサシスセソナニハヒフヘホマミムメモラリルレロカキクケコ</span>
+      <span class="matrix-stream s3">ナニハヒフヘホマミムメモラリルレロワンアイウエオカキクケコサシスセソタチツテトヤユヨワンナニハヒフヘホ</span>
+      <span class="matrix-stream s4">サシスセソハヒフヘホヤユヨワンタチツテトナニハヒフヘホマミムメモラリルレロアイウエオカキクケコサシスセソ</span>
+      <span class="matrix-stream s5">ヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロヤユヨワンアイウエオ</span>
+      <span class="matrix-stream s6">ハヒフヘホマミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモ</span>
+      <span class="matrix-stream s7">タチツテトナニハヒフヘホマミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフ</span>
+      <span class="matrix-stream s8">マミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロ</span>
+      <span class="matrix-stream s9">アイウエオヤユヨワンサシスセソナニハヒフヘホマミムメモカキクケコタチツテトハヒフヘホラリルレロアイウエオ</span>
+      <span class="matrix-stream s10">ラリルレロタチツテトハヒフヘホヤユヨワンアイウエオカキクケコサシスセソナニハヒフヘホマミムメモラリルレロ</span>
+      <span class="matrix-stream s11">ワンサシスセソナニハヒフヘホマミムメモラリルレロアイウエオカキクケコタチツテトハヒフヘホヤユヨワンサシス</span>
+      <span class="matrix-stream s12">カキクケコマミムメモヤユヨワンアイウエオサシスセソタチツテトハヒフヘホラリルレロカキクケコマミムメモ</span>
+      <span class="matrix-stream s13">ナニハヒフヘホサシスセソタチツテトハヒフヘホマミムメモヤユヨワンラリルレロアイウエオカキクケコナニハヒフ</span>
+      <span class="matrix-stream s14">ハヒフヘホヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロハヒフヘホ</span>
+    </div>
+
+    <div class="rabbit-trigger" tabindex="0">
+      <img class="corner-badge" src="img.jpg" alt="" aria-hidden="true" />
+      <span class="rabbit-whisper">Follow the white rabbit.</span>
+    </div>
+
+    <pre id="console"></pre>
+
+    <script>
+      (function () {
+        const audio = document.getElementById('bgAudio');
+        if (!audio) return;
+
+        const unlockEvents = ['pointerdown', 'keydown', 'touchstart'];
+        let started = false;
+
+        function detach() {
+          for (let i = 0; i < unlockEvents.length; i++) {
+            window.removeEventListener(unlockEvents[i], tryPlay);
+          }
+        }
+
+        function tryPlay() {
+          if (started) return;
+          audio.loop = true;
+          const p = audio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              started = true;
+              detach();
+            }).catch(function () {});
+          } else {
+            started = true;
+            detach();
+          }
+        }
+
+        tryPlay();
+        for (let i = 0; i < unlockEvents.length; i++) {
+          window.addEventListener(unlockEvents[i], tryPlay, { passive: true });
+        }
+      })();
+    </script>
+  </body>
+</html>
