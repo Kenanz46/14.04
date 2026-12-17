@@ -117,7 +117,6 @@
               cellOp = 0.35;
             }
 
-            // مجال عامودي مخصص لكل خانة داخل العمود لمنع تداخل الرموز فوق بعضها
             const zoneStart = usableTop + g * zoneHeight;
             const zoneEnd = Math.min(usableBottom, zoneStart + zoneHeight - 20);
             const spanRange = Math.max(30, zoneEnd - zoneStart);
@@ -142,7 +141,6 @@
             cell.style.animationDuration = duration;
             cell.style.animationDelay = delay;
 
-            // التبديل والشيفت العامودي يحدث حصراً بعد انتهاء الدورة بالكامل
             cell.addEventListener('animationiteration', function () {
               stepIndex = (stepIndex + 1) % 3;
               applyCycleState(cell, starts, ends, stepIndex);
@@ -157,13 +155,40 @@
         container.appendChild(frag);
       })();
 
-      function isOfflineCacheReady() {
-        if (!window.applicationCache) {
-          // في حال المتصفح لا يدعم ApplicationCache أصلاً، لا نمنع التشغيل
-          return true;
+      const CACHE_READY_FLAG = 'bunny_ps4_offline_cache_installed';
+      const CACHE_STORAGE_NAME = 'bunny_ps4_offline_cache_v1';
+
+      async function isOfflineCacheReady() {
+        // 1. إذا المتصفح يدعم ApplicationCache (مثل PS4 WebKit)
+        if (window.applicationCache) {
+          const ac = window.applicationCache;
+          return ac.status === ac.IDLE || ac.status === ac.UPDATEREADY;
         }
-        const ac = window.applicationCache;
-        return ac.status === ac.IDLE || ac.status === ac.UPDATEREADY;
+
+        // 2. على المتصفحات الحديثة (كروم ويندوز، أندرويد، سفاري الموبايل، الخ)
+        // نتحقق أولاً من وجود علامة التثبيت الفعلية بعد زيارة cache.html
+        let flagInstalled = false;
+        try {
+          flagInstalled = window.localStorage && window.localStorage.getItem(CACHE_READY_FLAG) === '1';
+        } catch (e) {
+          flagInstalled = false;
+        }
+
+        if (!flagInstalled) {
+          return false;
+        }
+
+        // إذا Cache API متاحة، نتأكد أيضاً أن الكاش المسمى موجود فعلياً
+        if ('caches' in window) {
+          try {
+            const hasCache = await window.caches.has(CACHE_STORAGE_NAME);
+            return hasCache;
+          } catch (e) {
+            return flagInstalled;
+          }
+        }
+
+        return flagInstalled;
       }
 
       async function trigger_breach() {
@@ -172,15 +197,16 @@
         const consoleEl = document.getElementById('console');
         if (!btn || btn.disabled) return;
 
-        // 1. أول ما نضغط الزر: نتحقق إذا الكاش جاهز أم لا
-        if (!isOfflineCacheReady()) {
-          btn.disabled = true;
+        btn.disabled = true;
+
+        // أول ما نضغط الزر: نتحقق إذا الكاش جاهز ومثبّت فعلياً أم لا
+        const cacheReady = await isOfflineCacheReady();
+        if (!cacheReady) {
           window.location.replace('cache.html');
           return;
         }
 
-        // 2. الكاش جاهز: نبدأ تشغيل الكونسول وملفات الإكسبلويت (main.js)
-        btn.disabled = true;
+        // الكاش جاهز: نبدأ تشغيل الكونسول وملفات الإكسبلويت (main.js)
         btn.classList.add('is-breaching');
         card.classList.add('is-collapsing');
 
