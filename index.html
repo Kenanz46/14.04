@@ -8,7 +8,7 @@
     <script src="src/main.js" defer></script>
   </head>
   <body class="standby-mode">
-    <!-- خلفية المصفوفة - شيفت عامودي بحت مع 3 نقاط بداية و3 نقاط نهاية وتغيير للرمز -->
+    <!-- خلفية المصفوفة - شيفت عامودي عند نهاية الدورة فقط -->
     <div id="matrixBg" class="matrix-bg" aria-hidden="true"></div>
 
     <!-- شريط ترويسة علوي خفيف -->
@@ -72,7 +72,7 @@
         const vw = window.innerWidth || 1024;
         const vh = window.innerHeight || 720;
         const cols = Math.max(8, Math.floor(vw / colStep));
-        const glyphsPerCol = 5;
+        const glyphsPerCol = 4;
         const frag = document.createDocumentFragment();
 
         function randInt(min, max) {
@@ -83,13 +83,17 @@
           return chars[Math.floor(Math.random() * chars.length)];
         }
 
-        function applyVerticalShift(cell, starts, ends, idx) {
+        function applyCycleState(cell, starts, ends, idx) {
           const yStart = starts[idx % 3];
           const yEnd = ends[idx % 3];
           cell.style.setProperty('--y-start', yStart + 'px');
           cell.style.setProperty('--y-end', yEnd + 'px');
           cell.textContent = randChar();
         }
+
+        const usableTop = 44;
+        const usableBottom = Math.max(240, vh - 80);
+        const zoneHeight = Math.floor((usableBottom - usableTop) / glyphsPerCol);
 
         for (let c = 0; c < cols; c++) {
           const col = document.createElement('div');
@@ -113,30 +117,35 @@
               cellOp = 0.35;
             }
 
-            // 3 نقاط بداية عامودية و3 نقاط نهاية عامودية لكل رمز (X ثابت تماماً)
-            const maxY = Math.max(160, vh - 90);
+            // مجال عامودي مخصص لكل خانة داخل العمود لمنع تداخل الرموز فوق بعضها
+            const zoneStart = usableTop + g * zoneHeight;
+            const zoneEnd = Math.min(usableBottom, zoneStart + zoneHeight - 18);
+            const spanRange = Math.max(30, zoneEnd - zoneStart);
+
             const starts = [
-              randInt(44, Math.floor(maxY * 0.45)),
-              randInt(44, Math.floor(maxY * 0.65)),
-              randInt(44, Math.floor(maxY * 0.78))
+              zoneStart + randInt(0, Math.floor(spanRange * 0.45)),
+              zoneStart + randInt(0, Math.floor(spanRange * 0.5)),
+              zoneStart + randInt(0, Math.floor(spanRange * 0.4))
             ];
 
-            const ends = starts.map((s) => Math.min(maxY, s + randInt(35, 130)));
+            const maxTravel = Math.max(24, Math.min(75, Math.floor(spanRange * 0.65)));
+            const ends = starts.map((s) => Math.min(zoneEnd + 20, s + randInt(24, maxTravel)));
 
             let stepIndex = randInt(0, 2);
             cell.className = cellClass;
             cell.style.fontSize = fontSize + 'px';
             cell.style.setProperty('--cell-op', cellOp);
-            applyVerticalShift(cell, starts, ends, stepIndex);
+            applyCycleState(cell, starts, ends, stepIndex);
 
             const duration = (0.35 + Math.random() * 0.45).toFixed(2) + 's';
-            const delay = (-Math.random() * 2.0).toFixed(2) + 's';
+            const delay = (Math.random() * 1.2).toFixed(2) + 's';
             cell.style.animationDuration = duration;
             cell.style.animationDelay = delay;
 
+            // التبديل والشيفت العامودي يحدث حصراً بعد انتهاء الدورة بالكامل
             cell.addEventListener('animationiteration', function () {
               stepIndex = (stepIndex + 1) % 3;
-              applyVerticalShift(cell, starts, ends, stepIndex);
+              applyCycleState(cell, starts, ends, stepIndex);
             });
 
             col.appendChild(cell);
