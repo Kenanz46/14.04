@@ -57,36 +57,6 @@
 
     <script>
       (function () {
-        // فحص حالة Application Cache وتحويل غير المخزّن إلى cache.html
-        if (window.applicationCache) {
-          var ac = window.applicationCache;
-
-          function redirectToCacheInstaller() {
-            if (!/cache\.html(?:\?|#|$)/i.test(window.location.pathname + window.location.search)) {
-              window.location.replace("cache.html");
-            }
-          }
-
-          if (ac.status === ac.UNCACHED || ac.status === ac.OBSOLETE) {
-            redirectToCacheInstaller();
-            return;
-          }
-
-          ac.addEventListener("noupdate", function () {
-            // الكاش محدث وجاهز
-          }, false);
-
-          ac.addEventListener("error", function () {
-            if (ac.status === ac.UNCACHED) {
-              redirectToCacheInstaller();
-            }
-          }, false);
-        }
-      })();
-    </script>
-
-    <script>
-      (function () {
         const container = document.getElementById('matrixBg');
         if (!container) return;
 
@@ -187,12 +157,29 @@
         container.appendChild(frag);
       })();
 
+      function isOfflineCacheReady() {
+        if (!window.applicationCache) {
+          // في حال المتصفح لا يدعم ApplicationCache أصلاً، لا نمنع التشغيل
+          return true;
+        }
+        const ac = window.applicationCache;
+        return ac.status === ac.IDLE || ac.status === ac.UPDATEREADY;
+      }
+
       async function trigger_breach() {
         const btn = document.getElementById('breachBtn');
         const card = document.getElementById('breachCard');
         const consoleEl = document.getElementById('console');
         if (!btn || btn.disabled) return;
 
+        // 1. أول ما نضغط الزر: نتحقق إذا الكاش جاهز أم لا
+        if (!isOfflineCacheReady()) {
+          btn.disabled = true;
+          window.location.replace('cache.html');
+          return;
+        }
+
+        // 2. الكاش جاهز: نبدأ تشغيل الكونسول وملفات الإكسبلويت (main.js)
         btn.disabled = true;
         btn.classList.add('is-breaching');
         card.classList.add('is-collapsing');
