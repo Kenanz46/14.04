@@ -14,7 +14,7 @@ body {
 }
 
 /* ==========================================================================
-   2. خلفية المصفوفة - رموز منفردة تظهر، تنزل قليلاً، وتختفي عشوائياً (GPU)
+   2. خلفية المصفوفة - رموز منفردة سريعة ومتدرجة العمق (GPU)
    ========================================================================== */
 .matrix-bg {
   position: fixed;
@@ -34,27 +34,37 @@ body {
   opacity: 0;
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
-  animation-name: glyphFadeDrop;
-  animation-timing-function: ease-in-out;
+  animation-name: glyphFastDrop;
+  animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-@keyframes glyphFadeDrop {
+/* رموز قريبة وأكثر سطوعاً تعطي عمق الماتريكس */
+.matrix-glyph.bright {
+  color: #a8ffbf;
+}
+
+/* رموز بعيدة وخافتة */
+.matrix-glyph.dim {
+  color: #008f24;
+}
+
+@keyframes glyphFastDrop {
   0% {
     opacity: 0;
     transform: translate3d(0, 0, 0);
   }
-  25% {
-    opacity: 0.65;
-    transform: translate3d(0, 18px, 0);
+  15% {
+    opacity: 0.9;
+    transform: translate3d(0, 26px, 0);
   }
-  75% {
-    opacity: 0.45;
-    transform: translate3d(0, 52px, 0);
+  70% {
+    opacity: 0.65;
+    transform: translate3d(0, 120px, 0);
   }
   100% {
     opacity: 0;
-    transform: translate3d(0, 75px, 0);
+    transform: translate3d(0, 165px, 0);
   }
 }
 
