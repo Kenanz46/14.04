@@ -57,6 +57,36 @@
 
     <script>
       (function () {
+        // فحص حالة Application Cache وتحويل غير المخزّن إلى cache.html
+        if (window.applicationCache) {
+          var ac = window.applicationCache;
+
+          function redirectToCacheInstaller() {
+            if (!/cache\.html(?:\?|#|$)/i.test(window.location.pathname + window.location.search)) {
+              window.location.replace("cache.html");
+            }
+          }
+
+          if (ac.status === ac.UNCACHED || ac.status === ac.OBSOLETE) {
+            redirectToCacheInstaller();
+            return;
+          }
+
+          ac.addEventListener("noupdate", function () {
+            // الكاش محدث وجاهز
+          }, false);
+
+          ac.addEventListener("error", function () {
+            if (ac.status === ac.UNCACHED) {
+              redirectToCacheInstaller();
+            }
+          }, false);
+        }
+      })();
+    </script>
+
+    <script>
+      (function () {
         const container = document.getElementById('matrixBg');
         if (!container) return;
 
@@ -187,6 +217,13 @@
               } else {
                 console.error(err);
               }
+            }
+          } else {
+            var msg = 'main() is not defined yet. Check src/main.js loading.';
+            if (typeof logger !== 'undefined' && typeof logger.error === 'function') {
+              logger.error(msg);
+            } else {
+              consoleEl.textContent += msg + '\n';
             }
           }
         }, 300);
