@@ -10,23 +10,22 @@
 
 A custom **PS4 GoldHEN WebKit Exploit Host** designed with a dark **Matrix** visual identity, smooth rift transition effects, optional **4s Auto-Start Timer**, and firmware-aware routing for **5.05** and **7.00 – 14.02**.
 
-* **Live Host:** `https://kenanz46.github.io/14.02/`
-* **Core Experience:** Clean Matrix interface, `Red Pill` entry flow, and `GodMode` multi-firmware payload execution.
-* **Offline Support:** Dedicated per-firmware cache pages and `.manifest` files for offline browser usage.
+* **Live Host:** `https://kenanz46.github.io/fast/`
+* **Core Experience:** Clean Matrix interface, and `GodMode` multi-firmware payload execution.
+* **Offline Support:** Dedicated one for all firmware cache for offline browser usage.
 
 ---
 
 ## Supported Firmware & Cache Routing
 
-| Firmware Range | Cache Page | Manifest | Exploit Entry Point |
+| Firmware Range | Cache Page | Exploit Entry Point |
 | :--- | :--- | :--- | :--- |
-| **5.05 – 5.07** | `cache505.html` | `505.manifest` | `505/exploit.js` |
-| **7.00 – 8.52** | `cache700.html` | `700.manifest` | `700/alert.js` |
-| **9.00 – 9.60** | `cache900.html` | `900.manifest` | `900/alert.js` |
-| **10.00 – 11.02** | `cachecss.html` | `css.manifest` | `css/main.js` (`doJb()`) |
-| **11.50 – 11.52** | `cacheslopkit.html` | `slopkit.manifest` | `slopkit/chain_lapse.js` |
-| **12.00 – 14.02** | `cacheslopkit.html` | `slopkit.manifest` | `slopkit/jb.js` |
-
+| **5.05 – 5.07** |
+| **7.00 – 8.52** |
+| **9.00 – 9.60** |
+| **10.00 – 11.02** |
+| **11.50 – 11.52** |
+| **12.00 – 14.02** |
 ---
 
 ## Key Features
