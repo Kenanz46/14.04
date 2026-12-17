@@ -8,7 +8,7 @@
     <script src="src/main.js" defer></script>
   </head>
   <body class="standby-mode">
-    <!-- خلفية المصفوفة - خطوط نظامية وكل رمز لحاله -->
+    <!-- خلفية المصفوفة - أعمدة نظامية وبداية ونهاية عشوائية لكل رمز -->
     <div id="matrixBg" class="matrix-bg" aria-hidden="true"></div>
 
     <!-- شريط ترويسة علوي خفيف -->
@@ -69,12 +69,11 @@
         ];
 
         const colStep = 42; // مسافة ثابتة متساوية بين كل عمود نظامي وآخر
-        const rowStep = 44; // مسافة رأسية منتظمة بين الرموز داخل العمود
         const vw = window.innerWidth || 1024;
         const vh = window.innerHeight || 720;
 
         const cols = Math.max(8, Math.floor(vw / colStep));
-        const rowsPerCol = Math.max(5, Math.floor(vh / rowStep));
+        const glyphsPerCol = 6;
         const frag = document.createDocumentFragment();
 
         for (let c = 0; c < cols; c++) {
@@ -82,10 +81,7 @@
           col.className = 'matrix-col';
           col.style.left = (c * colStep + 10) + 'px';
 
-          for (let r = 0; r < rowsPerCol; r++) {
-            // نسبة ظهور عشوائية بكل خانة حتى ما يمتلي العمود دفعة وحدة
-            if (Math.random() > 0.62) continue;
-
+          for (let g = 0; g < glyphsPerCol; g++) {
             const cell = document.createElement('span');
             const tone = Math.random();
             let cellClass = 'matrix-cell';
@@ -102,11 +98,17 @@
               cellOp = 0.35;
             }
 
+            // مكان بدء عشوائي + مسافة نزول (نهاية) عشوائية لكل رمز
+            const maxStart = Math.max(80, vh - 210);
+            const startY = 42 + Math.floor(Math.random() * maxStart);
+            const dropPx = 45 + Math.floor(Math.random() * 115);
+
             cell.className = cellClass;
             cell.textContent = chars[Math.floor(Math.random() * chars.length)];
-            cell.style.top = (r * rowStep + 42) + 'px';
+            cell.style.top = startY + 'px';
             cell.style.fontSize = fontSize + 'px';
             cell.style.setProperty('--cell-op', cellOp);
+            cell.style.setProperty('--drop', dropPx + 'px');
 
             // سرعة وتوقيت مستقل لكل رمز لحاله
             const duration = (0.25 + Math.random() * 0.3).toFixed(2) + 's';
