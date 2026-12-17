@@ -8,7 +8,7 @@
 
 ## Overview
 
-A custom **PS4 GoldHEN WebKit Exploit Host** designed with a dark **Matrix** visual identity, smooth rift transition effects, optional **4s Auto-Start Timer**, and firmware-aware routing for **5.05** and **7.00 – 14.02**.
+A custom **PS4 GoldHEN WebKit Exploit Host** designed with a dark **Matrix** visual identity, smooth rift transition effects, and firmware-aware routing for **5.05** to **14.02**.
 
 * **Live Host:** `https://kenanz46.github.io/fast/`
 * **Core Experience:** Clean Matrix interface, and `GodMode` multi-firmware payload execution.
@@ -23,18 +23,11 @@ A custom **PS4 GoldHEN WebKit Exploit Host** designed with a dark **Matrix** vis
 
 ## Key Features
 
-* **Matrix Rift & Purge Transition:** Animated Matrix streams, crosshair rift effect, and clean purge cooldown before executing payloads.
-* **Manual & Auto-Start Control:** Trigger manually with **Start Exploit** or toggle the **4s Auto-Start Timer** (persisted via `localStorage` and cookie).
+* **Theme:** Animated Matrix streams.
+* **Manual:** Trigger manually with **BREACH - START** (persisted via `localStorage` and cookie).
 * **Lightweight Assets:** Stripped of unnecessary clutter to keep loading fast and focused on exploit execution.
 
 ---
-
-## Usage Notes
-
-1. Open the host URL in the **PS4 Browser**.
-2. Launch **GoldHEN Multi FW**, pick your preferred start mode.
-3. Install the offline cache for your firmware if prompted, then close and reopen the browser when instructed.
-4. Wait for payload execution to complete.
 
 > **Disclaimer:** Provided for educational, research, and personal console maintenance purposes. Use responsibly at your own discretion.
 
