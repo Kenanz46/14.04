@@ -18,13 +18,12 @@ A custom **PS4 GoldHEN WebKit Exploit Host** designed with a dark **Matrix** vis
 
 ## Supported Firmware
 
-1. **5.05 – 5.07**
-2. **7.00 – 8.52**
-3. **9.00 – 9.60**
-4. **10.00 – 11.02**
-5. **11.50 – 11.52**
-6. **12.00 – 14.02**
-
+![5.05 - 5.07](https://img.shields.io/badge/FW-5.05%20--%205.07-00ff88?style=for-the-badge)
+![7.00 - 8.52](https://img.shields.io/badge/FW-7.00%20--%208.52-00e5ff?style=for-the-badge)
+![9.00 - 9.60](https://img.shields.io/badge/FW-9.00%20--%209.60-7b61ff?style=for-the-badge)
+![10.00 - 11.02](https://img.shields.io/badge/FW-10.00%20--%2011.02-ff007f?style=for-the-badge)
+![11.50 - 11.52](https://img.shields.io/badge/FW-11.50%20--%2011.52-ffaa00?style=for-the-badge)
+![12.00 - 14.02](https://img.shields.io/badge/FW-12.00%20--%2014.02-ff3366?style=for-the-badge)
 ## Key Features
 
 * **Matrix Rift & Purge Transition:** Animated Matrix streams, crosshair rift effect, and clean purge cooldown before executing payloads.
