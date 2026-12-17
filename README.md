@@ -1,5 +1,6 @@
 # 𝔽𝕦𝕔𝕜𝕚𝕟𝕘𝔽𝕒𝕤𝕥
 # PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host
+# PS5 UP-TO 13.60 Host
 ### Matrix Theme Edition by **The Bunny (`^w^`)**
 
 > *"Wake up, Neo... Follow the white rabbit."*
