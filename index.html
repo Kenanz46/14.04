@@ -8,7 +8,7 @@
     <script src="src/main.js" defer></script>
   </head>
   <body class="standby-mode">
-    <!-- خلفية المصفوفة -->
+    <!-- خلفية المصفوفة - شيفت عامودي بحت مع 3 نقاط بداية و3 نقاط نهاية وتغيير للرمز -->
     <div id="matrixBg" class="matrix-bg" aria-hidden="true"></div>
 
     <!-- شريط ترويسة علوي خفيف -->
@@ -68,79 +68,81 @@
           'ル', 'レ', 'ロ', 'ワ', '0', '1'
         ];
 
+        const colStep = 42;
         const vw = window.innerWidth || 1024;
         const vh = window.innerHeight || 720;
-        const count = 64;
+        const cols = Math.max(8, Math.floor(vw / colStep));
+        const glyphsPerCol = 5;
         const frag = document.createDocumentFragment();
+
+        function randInt(min, max) {
+          return min + Math.floor(Math.random() * (max - min + 1));
+        }
 
         function randChar() {
           return chars[Math.floor(Math.random() * chars.length)];
         }
 
-        function randInt(min, max) {
-          return Math.floor(min + Math.random() * (max - min + 1));
+        function applyVerticalShift(cell, starts, ends, idx) {
+          const yStart = starts[idx % 3];
+          const yEnd = ends[idx % 3];
+          cell.style.setProperty('--y-start', yStart + 'px');
+          cell.style.setProperty('--y-end', yEnd + 'px');
+          cell.textContent = randChar();
         }
 
-        function applySlot(el, slotIndex) {
-          const starts = el._starts;
-          const ends = el._ends;
-          const s = starts[slotIndex % 3];
-          const e = ends[slotIndex % 3];
+        for (let c = 0; c < cols; c++) {
+          const col = document.createElement('div');
+          col.className = 'matrix-col';
+          col.style.left = (c * colStep + 10) + 'px';
 
-          el.textContent = randChar();
-          el.style.setProperty('--sx', s[0] + 'px');
-          el.style.setProperty('--sy', s[1] + 'px');
-          el.style.setProperty('--ex', e[0] + 'px');
-          el.style.setProperty('--ey', e[1] + 'px');
-        }
+          for (let g = 0; g < glyphsPerCol; g++) {
+            const cell = document.createElement('span');
+            const tone = Math.random();
+            let cellClass = 'matrix-cell';
+            let fontSize = 14;
+            let cellOp = 0.65;
 
-        for (let i = 0; i < count; i++) {
-          const el = document.createElement('span');
-          const tone = Math.random();
-          let cls = 'matrix-glyph';
-          let size = 14;
-          let op = 0.65;
+            if (tone > 0.82) {
+              cellClass += ' bright';
+              fontSize = 16;
+              cellOp = 0.9;
+            } else if (tone < 0.35) {
+              cellClass += ' dim';
+              fontSize = 12;
+              cellOp = 0.35;
+            }
 
-          if (tone > 0.82) {
-            cls += ' bright';
-            size = 16;
-            op = 0.9;
-          } else if (tone < 0.35) {
-            cls += ' dim';
-            size = 12;
-            op = 0.35;
+            // 3 نقاط بداية عامودية و3 نقاط نهاية عامودية لكل رمز (X ثابت تماماً)
+            const maxY = Math.max(160, vh - 90);
+            const starts = [
+              randInt(44, Math.floor(maxY * 0.45)),
+              randInt(44, Math.floor(maxY * 0.65)),
+              randInt(44, Math.floor(maxY * 0.78))
+            ];
+
+            const ends = starts.map((s) => Math.min(maxY, s + randInt(35, 130)));
+
+            let stepIndex = randInt(0, 2);
+            cell.className = cellClass;
+            cell.style.fontSize = fontSize + 'px';
+            cell.style.setProperty('--cell-op', cellOp);
+            applyVerticalShift(cell, starts, ends, stepIndex);
+
+            const duration = (0.35 + Math.random() * 0.45).toFixed(2) + 's';
+            const delay = (-Math.random() * 2.0).toFixed(2) + 's';
+            cell.style.animationDuration = duration;
+            cell.style.animationDelay = delay;
+
+            cell.addEventListener('animationiteration', function () {
+              stepIndex = (stepIndex + 1) % 3;
+              applyVerticalShift(cell, starts, ends, stepIndex);
+            });
+
+            col.appendChild(cell);
           }
 
-          // 3 نقاط بداية و3 نقاط نهاية مستقلة لكل رمز
-          const starts = [];
-          const ends = [];
-          for (let k = 0; k < 3; k++) {
-            const sx = randInt(12, Math.max(40, vw - 36));
-            const sy = randInt(44, Math.max(120, vh - 190));
-            const dx = randInt(-14, 14);
-            const dy = randInt(45, 130);
-            starts.push([sx, sy]);
-            ends.push([sx + dx, sy + dy]);
-          }
-
-          el._starts = starts;
-          el._ends = ends;
-          el._slot = randInt(0, 2);
-
-          el.className = cls;
-          el.style.fontSize = size + 'px';
-          el.style.setProperty('--gop', op);
-          el.style.animationDuration = (0.35 + Math.random() * 0.45).toFixed(2) + 's';
-          el.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + 's';
-
-          applySlot(el, el._slot);
-
-          el.addEventListener('animationiteration', function () {
-            el._slot = (el._slot + 1) % 3;
-            applySlot(el, el._slot);
-          });
-
-          frag.appendChild(el);
+          frag.appendChild(col);
         }
 
         container.appendChild(frag);
