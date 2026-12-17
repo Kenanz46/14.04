@@ -14,7 +14,7 @@ body {
 }
 
 /* ==========================================================================
-   2. خلفية المصفوفة - أعمدة نظامية وكل رمز داخلها لحاله (GPU)
+   2. خلفية المصفوفة - أعمدة نظامية وبداية ونهاية عشوائية لكل رمز (GPU)
    ========================================================================== */
 .matrix-bg {
   position: fixed;
@@ -59,17 +59,17 @@ body {
     opacity: 0;
     transform: translate3d(0, 0, 0);
   }
-  20% {
+  18% {
     opacity: var(--cell-op, 0.75);
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, calc(var(--drop, 80px) * 0.25), 0);
   }
-  75% {
+  55% {
     opacity: var(--cell-op, 0.75);
-    transform: translate3d(0, 48px, 0);
+    transform: translate3d(0, calc(var(--drop, 80px) * 0.65), 0);
   }
   100% {
     opacity: 0;
-    transform: translate3d(0, 66px, 0);
+    transform: translate3d(0, var(--drop, 80px), 0);
   }
 }
 
