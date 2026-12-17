@@ -8,7 +8,7 @@
     <script src="src/main.js" defer></script>
   </head>
   <body class="standby-mode">
-    <!-- خلفية المصفوفة - خطوط عمودية متساوية -->
+    <!-- خلفية المصفوفة - خطوط نظامية وكل رمز لحاله -->
     <div id="matrixBg" class="matrix-bg" aria-hidden="true"></div>
 
     <!-- شريط ترويسة علوي خفيف -->
@@ -68,45 +68,53 @@
           'ル', 'レ', 'ロ', 'ワ', '0', '1'
         ];
 
-        const colStep = 38; // مسافة ثابتة متساوية بين كل خط عمودي وآخر
+        const colStep = 42; // مسافة ثابتة متساوية بين كل عمود نظامي وآخر
+        const rowStep = 44; // مسافة رأسية منتظمة بين الرموز داخل العمود
         const vw = window.innerWidth || 1024;
+        const vh = window.innerHeight || 720;
+
         const cols = Math.max(8, Math.floor(vw / colStep));
+        const rowsPerCol = Math.max(5, Math.floor(vh / rowStep));
         const frag = document.createDocumentFragment();
 
         for (let c = 0; c < cols; c++) {
           const col = document.createElement('div');
-          const depth = Math.random();
-          let colClass = 'matrix-col';
-          let fontSize = 14;
-          let colOp = 0.65;
+          col.className = 'matrix-col';
+          col.style.left = (c * colStep + 10) + 'px';
 
-          if (depth > 0.78) {
-            colClass += ' bright';
-            fontSize = 16;
-            colOp = 0.88;
-          } else if (depth < 0.32) {
-            colClass += ' dim';
-            fontSize = 12;
-            colOp = 0.38;
-          }
+          for (let r = 0; r < rowsPerCol; r++) {
+            // نسبة ظهور عشوائية بكل خانة حتى ما يمتلي العمود دفعة وحدة
+            if (Math.random() > 0.62) continue;
 
-          col.className = colClass;
-          col.style.left = (c * colStep + 8) + 'px';
-          col.style.fontSize = fontSize + 'px';
-          col.style.setProperty('--col-op', colOp);
+            const cell = document.createElement('span');
+            const tone = Math.random();
+            let cellClass = 'matrix-cell';
+            let fontSize = 14;
+            let cellOp = 0.65;
 
-          // سرعة نزول سريعة ومختلفة قليلاً لكل خط عمودي
-          const duration = (1.1 + Math.random() * 1.3).toFixed(2) + 's';
-          const delay = (-Math.random() * 2.5).toFixed(2) + 's';
-          col.style.animationDuration = duration;
-          col.style.animationDelay = delay;
+            if (tone > 0.82) {
+              cellClass += ' bright';
+              fontSize = 16;
+              cellOp = 0.9;
+            } else if (tone < 0.35) {
+              cellClass += ' dim';
+              fontSize = 12;
+              cellOp = 0.35;
+            }
 
-          const length = 10 + Math.floor(Math.random() * 10);
-          for (let r = 0; r < length; r++) {
-            const s = document.createElement('span');
-            s.className = r === length - 1 ? 'glyph-head' : 'glyph-body';
-            s.textContent = chars[Math.floor(Math.random() * chars.length)];
-            col.appendChild(s);
+            cell.className = cellClass;
+            cell.textContent = chars[Math.floor(Math.random() * chars.length)];
+            cell.style.top = (r * rowStep + 42) + 'px';
+            cell.style.fontSize = fontSize + 'px';
+            cell.style.setProperty('--cell-op', cellOp);
+
+            // سرعة وتوقيت مستقل لكل رمز لحاله
+            const duration = (1.0 + Math.random() * 1.4).toFixed(2) + 's';
+            const delay = (-Math.random() * 2.5).toFixed(2) + 's';
+            cell.style.animationDuration = duration;
+            cell.style.animationDelay = delay;
+
+            col.appendChild(cell);
           }
 
           frag.appendChild(col);
