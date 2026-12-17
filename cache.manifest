@@ -1,0 +1,24 @@
+CACHE MANIFEST
+# Version: 1
+
+CACHE:
+index.html
+cache.html
+style.css
+img.jpg
+preview.jpg
+favicon.ico
+src/main.js
+src/kernel.js
+src/userland.js
+src/thread.js
+src/worker.js
+src/misc.js
+src/lapse.js
+src/ps4/afterglow.js
+src/ps4/impl.js
+src/ps5/impl.js
+src/ps5/relapse.js
+
+NETWORK:
+*
