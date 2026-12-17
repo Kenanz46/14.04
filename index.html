@@ -8,7 +8,7 @@
     <script src="src/main.js" defer></script>
   </head>
   <body class="standby-mode">
-    <!-- خلفية المصفوفة - رموز منفردة عشوائية -->
+    <!-- خلفية المصفوفة - رموز منفردة سريعة -->
     <div id="matrixBg" class="matrix-bg" aria-hidden="true"></div>
 
     <!-- شريط ترويسة علوي خفيف -->
@@ -67,21 +67,32 @@
           'マ', 'ミ', 'ム', 'メ', 'モ', 'ヤ', 'ユ', 'ヨ', 'ラ', 'リ',
           'ル', 'レ', 'ロ', 'ワ', '0', '1'
         ];
-        const total = 50;
+        const total = 85;
         const vw = window.innerWidth || 1024;
         const vh = window.innerHeight || 720;
         const frag = document.createDocumentFragment();
 
         for (let i = 0; i < total; i++) {
           const el = document.createElement('span');
-          el.className = 'matrix-glyph';
+          const depth = Math.random();
+          let cls = 'matrix-glyph';
+          let size = 14 + Math.floor(Math.random() * 5);
+
+          if (depth > 0.78) {
+            cls += ' bright';
+            size = 17 + Math.floor(Math.random() * 4);
+          } else if (depth < 0.35) {
+            cls += ' dim';
+            size = 11 + Math.floor(Math.random() * 4);
+          }
+
+          el.className = cls;
           el.textContent = chars[Math.floor(Math.random() * chars.length)];
 
-          const x = Math.floor(Math.random() * Math.max(20, vw - 40));
-          const y = Math.floor(Math.random() * Math.max(20, vh - 120));
-          const size = 13 + Math.floor(Math.random() * 8);
-          const duration = (1.6 + Math.random() * 2.4).toFixed(2) + 's';
-          const delay = (Math.random() * 3.5).toFixed(2) + 's';
+          const x = Math.floor(Math.random() * Math.max(20, vw - 30));
+          const y = Math.floor(Math.random() * Math.max(20, vh - 170));
+          const duration = (0.9 + Math.random() * 1.0).toFixed(2) + 's';
+          const delay = (Math.random() * 2.2).toFixed(2) + 's';
 
           el.style.left = x + 'px';
           el.style.top = y + 'px';
