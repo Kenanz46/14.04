@@ -19,7 +19,6 @@ A custom **PS4 GoldHEN WebKit Exploit Host** designed with a dark **Matrix** vis
 ## Supported Firmware & Cache Routing
 
 | Firmware Range | Cache Page | Exploit Entry Point |
-| :--- | :--- | :--- | :--- |
 | **5.05 – 5.07** |
 | **7.00 – 8.52** |
 | **9.00 – 9.60** |
