@@ -14,7 +14,7 @@ body {
 }
 
 /* ==========================================================================
-   2. خلفية المصفوفة - رموز منفردة سريعة ومتدرجة العمق (GPU)
+   2. خلفية المصفوفة - خطوط عمودية نظامية متساوية وسريعة (GPU)
    ========================================================================== */
 .matrix-bg {
   position: fixed;
@@ -25,53 +25,61 @@ body {
   pointer-events: none;
 }
 
-.matrix-glyph {
+.matrix-col {
   position: fixed;
-  font-family: 'Lucida Console', 'Courier New', 'Menlo', monospace;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.22;
   font-weight: 700;
-  line-height: 1;
-  color: #00e639;
   opacity: 0;
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
-  animation-name: glyphFastDrop;
+  animation-name: matrixColDrop;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-/* رموز قريبة وأكثر سطوعاً تعطي عمق الماتريكس */
-.matrix-glyph.bright {
-  color: #a8ffbf;
+.matrix-col.bright .glyph-head {
+  color: #c8ffd6;
 }
 
-/* رموز بعيدة وخافتة */
-.matrix-glyph.dim {
-  color: #008f24;
+.matrix-col .glyph-head {
+  color: #7dff9e;
 }
 
-@keyframes glyphFastDrop {
+.matrix-col .glyph-body {
+  color: #00e639;
+}
+
+.matrix-col.dim .glyph-body {
+  color: #007d1f;
+}
+
+@keyframes matrixColDrop {
   0% {
     opacity: 0;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, -18%, 0);
   }
-  15% {
-    opacity: 0.9;
-    transform: translate3d(0, 26px, 0);
+  12% {
+    opacity: var(--col-op, 0.75);
+    transform: translate3d(0, 4%, 0);
   }
-  70% {
-    opacity: 0.65;
-    transform: translate3d(0, 120px, 0);
+  82% {
+    opacity: var(--col-op, 0.75);
+    transform: translate3d(0, 88%, 0);
   }
   100% {
     opacity: 0;
-    transform: translate3d(0, 165px, 0);
+    transform: translate3d(0, 108%, 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .matrix-glyph {
+  .matrix-col {
     animation: none;
-    opacity: 0.3;
+    opacity: 0.25;
     transform: translate3d(0, 0, 0);
   }
 }
@@ -85,7 +93,7 @@ body {
   left: 0;
   right: 0;
   height: 38px;
-  background: rgba(0, 10, 3, 0.9);
+  background: rgba(0, 10, 3, 0.92);
   border-bottom: 1px solid rgba(0, 255, 65, 0.25);
   display: flex;
   align-items: center;
@@ -117,11 +125,11 @@ body {
   z-index: 5;
   width: 90%;
   max-width: 620px;
-  background: rgba(4, 16, 7, 0.9);
+  background: rgba(4, 16, 7, 0.92);
   border: 1px solid rgba(0, 255, 65, 0.45);
   border-radius: 4px;
   padding: 30px;
-  transition: transform 0.35s ease, opacity 0.35s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
 .breach-container.is-collapsing {
