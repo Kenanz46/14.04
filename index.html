@@ -8,26 +8,8 @@
     <script src="src/main.js" defer></script>
   </head>
   <body class="standby-mode">
-    <!-- صوت الخلفية الاختياري -->
-    <audio id="bgAudio" src="ambience.mp3" autoplay loop preload="auto"></audio>
-
-    <!-- خلفية المصفوفة (Matrix Digital Rain) -->
-    <div class="matrix-bg" aria-hidden="true">
-      <span class="matrix-stream s1">アイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモヤユヨラリルレロワンアイウエオカキクケコ</span>
-      <span class="matrix-stream s2">カキクケコタチツテトハヒフヘホヤユヨワンアイウエオサシスセソナニハヒフヘホマミムメモラリルレロカキクケコ</span>
-      <span class="matrix-stream s3">ナニハヒフヘホマミムメモラリルレロワンアイウエオカキクケコサシスセソタチツテトヤユヨワンナニハヒフヘホ</span>
-      <span class="matrix-stream s4">サシスセソハヒフヘホヤユヨワンタチツテトナニハヒフヘホマミムメモラリルレロアイウエオカキクケコサシスセソ</span>
-      <span class="matrix-stream s5">ヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロヤユヨワンアイウエオ</span>
-      <span class="matrix-stream s6">ハヒフヘホマミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモ</span>
-      <span class="matrix-stream s7">タチツテトナニハヒフヘホマミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフ</span>
-      <span class="matrix-stream s8">マミムメモラリルレロヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロ</span>
-      <span class="matrix-stream s9">アイウエオヤユヨワンサシスセソナニハヒフヘホマミムメモカキクケコタチツテトハヒフヘホラリルレロアイウエオ</span>
-      <span class="matrix-stream s10">ラリルレロタチツテトハヒフヘホヤユヨワンアイウエオカキクケコサシスセソナニハヒフヘホマミムメモラリルレロ</span>
-      <span class="matrix-stream s11">ワンサシスセソナニハヒフヘホマミムメモラリルレロアイウエオカキクケコタチツテトハヒフヘホヤユヨワンサシス</span>
-      <span class="matrix-stream s12">カキクケコマミムメモヤユヨワンアイウエオサシスセソタチツテトハヒフヘホラリルレロカキクケコマミムメモ</span>
-      <span class="matrix-stream s13">ナニハヒフヘホサシスセソタチツテトハヒフヘホマミムメモヤユヨワンラリルレロアイウエオカキクケコナニハヒフ</span>
-      <span class="matrix-stream s14">ハヒフヘホヤユヨワンアイウエオカキクケコサシスセソタチツテトナニハヒフヘホマミムメモラリルレロハヒフヘホ</span>
-    </div>
+    <!-- خلفية المصفوفة - رموز منفردة عشوائية -->
+    <div id="matrixBg" class="matrix-bg" aria-hidden="true"></div>
 
     <!-- شريط ترويسة علوي خفيف -->
     <header class="top-status-bar">
@@ -47,7 +29,7 @@
         </div>
 
         <div class="button-wrapper">
-          <button id="breachBtn" class="breach-btn" onclick="trigger_breach()">
+          <button id="breachBtn" type="button" class="breach-btn" onclick="trigger_breach()">
             <span class="chevrons">&gt;&gt;&gt;</span>
             <span class="btn-text">BREACH // START</span>
             <span class="chevrons">&lt;&lt;&lt;</span>
@@ -64,7 +46,7 @@
       </div>
     </div>
 
-    <!-- الكونسول (يبدأ مخفياً أو خلف البطاقة، ثم يظهر بملء الشاشة) -->
+    <!-- الكونسول (يبدأ مخفياً حتى الضغط على الزر ثم يظهر بملء الشاشة) -->
     <pre id="console" class="hidden-console"></pre>
 
     <!-- الأرنب الأبيض في الزاوية السفلية -->
@@ -74,38 +56,43 @@
     </div>
 
     <script>
-      // تشغيل الصوت عند أول تفاعل
       (function () {
-        const audio = document.getElementById('bgAudio');
-        if (!audio) return;
-        const unlockEvents = ['pointerdown', 'keydown', 'touchstart'];
-        let started = false;
-        function detach() {
-          for (let i = 0; i < unlockEvents.length; i++) {
-            window.removeEventListener(unlockEvents[i], tryPlay);
-          }
+        const container = document.getElementById('matrixBg');
+        if (!container) return;
+
+        const glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン01';
+        const count = 55;
+        const w = window.innerWidth || 1280;
+        const h = window.innerHeight || 720;
+        const frag = document.createDocumentFragment();
+
+        for (let i = 0; i < count; i++) {
+          const span = document.createElement('span');
+          span.className = 'matrix-glyph';
+          span.textContent = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+
+          const gx = Math.floor(Math.random() * Math.max(40, w - 30));
+          const gyStart = Math.floor(Math.random() * Math.max(60, h - 130));
+          const drop = 45 + Math.floor(Math.random() * 85);
+          const size = 12 + Math.floor(Math.random() * 8);
+          const peak = (0.25 + Math.random() * 0.45).toFixed(2);
+          const dur = (1.4 + Math.random() * 2.6).toFixed(2) + 's';
+          const delay = (-Math.random() * 4).toFixed(2) + 's';
+
+          span.style.fontSize = size + 'px';
+          span.style.setProperty('--gx', gx + 'px');
+          span.style.setProperty('--gy-start', gyStart + 'px');
+          span.style.setProperty('--g-drop', drop + 'px');
+          span.style.setProperty('--g-peak', peak);
+          span.style.animationDuration = dur;
+          span.style.animationDelay = delay;
+
+          frag.appendChild(span);
         }
-        function tryPlay() {
-          if (started) return;
-          audio.loop = true;
-          const p = audio.play();
-          if (p && typeof p.then === 'function') {
-            p.then(function () {
-              started = true;
-              detach();
-            }).catch(function () {});
-          } else {
-            started = true;
-            detach();
-          }
-        }
-        tryPlay();
-        for (let i = 0; i < unlockEvents.length; i++) {
-          window.addEventListener(unlockEvents[i], tryPlay, { passive: true });
-        }
+
+        container.appendChild(frag);
       })();
 
-      // دالة تشغيل الـ Breach عند الضغط
       async function trigger_breach() {
         const btn = document.getElementById('breachBtn');
         const card = document.getElementById('breachCard');
@@ -123,7 +110,10 @@
           consoleEl.classList.remove('hidden-console');
           consoleEl.classList.add('visible-console');
 
-          // استدعاء دالة main() الموجودة في main.js
+          if (typeof logger !== 'undefined' && typeof logger.init === 'function') {
+            logger.init();
+          }
+
           if (typeof main === 'function') {
             try {
               await main();
@@ -135,7 +125,7 @@
               }
             }
           }
-        }, 650);
+        }, 300);
       }
     </script>
   </body>
