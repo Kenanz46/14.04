@@ -26,45 +26,43 @@ body {
 }
 
 .matrix-glyph {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: fixed;
   font-family: 'Lucida Console', 'Courier New', 'Menlo', monospace;
   font-weight: 700;
   line-height: 1;
   color: #00e639;
   opacity: 0;
+  transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
-  animation-name: singleGlyphDrop;
-  animation-timing-function: linear;
+  animation-name: glyphFadeDrop;
+  animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  animation-fill-mode: both;
 }
 
-@keyframes singleGlyphDrop {
+@keyframes glyphFadeDrop {
   0% {
     opacity: 0;
-    transform: translate3d(var(--gx, 0px), var(--gy-start, 0px), 0);
+    transform: translate3d(0, 0, 0);
   }
-  18% {
-    opacity: var(--g-peak, 0.55);
-    transform: translate3d(var(--gx, 0px), calc(var(--gy-start, 0px) + 18px), 0);
+  25% {
+    opacity: 0.65;
+    transform: translate3d(0, 18px, 0);
   }
   75% {
-    opacity: var(--g-peak, 0.55);
-    transform: translate3d(var(--gx, 0px), calc(var(--gy-start, 0px) + var(--g-drop, 75px)), 0);
+    opacity: 0.45;
+    transform: translate3d(0, 52px, 0);
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--gx, 0px), calc(var(--gy-start, 0px) + var(--g-drop, 95px)), 0);
+    transform: translate3d(0, 75px, 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .matrix-glyph {
     animation: none;
-    opacity: 0.25;
-    transform: translate3d(var(--gx, 0px), var(--gy-start, 0px), 0);
+    opacity: 0.3;
+    transform: translate3d(0, 0, 0);
   }
 }
 
