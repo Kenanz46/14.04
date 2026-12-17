@@ -93,4 +93,4 @@ async function main() {
 }
 
 logger.init();
-main();
+// main(); يتم تشغيلها يدوياً من زر BREACH // START في index.html
