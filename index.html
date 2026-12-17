@@ -8,7 +8,7 @@
     <script src="src/main.js" defer></script>
   </head>
   <body class="standby-mode">
-    <!-- خلفية المصفوفة - رموز منفردة سريعة -->
+    <!-- خلفية المصفوفة - خطوط عمودية متساوية -->
     <div id="matrixBg" class="matrix-bg" aria-hidden="true"></div>
 
     <!-- شريط ترويسة علوي خفيف -->
@@ -67,40 +67,49 @@
           'マ', 'ミ', 'ム', 'メ', 'モ', 'ヤ', 'ユ', 'ヨ', 'ラ', 'リ',
           'ル', 'レ', 'ロ', 'ワ', '0', '1'
         ];
-        const total = 85;
+
+        const colStep = 38; // مسافة ثابتة متساوية بين كل خط عمودي وآخر
         const vw = window.innerWidth || 1024;
-        const vh = window.innerHeight || 720;
+        const cols = Math.max(8, Math.floor(vw / colStep));
         const frag = document.createDocumentFragment();
 
-        for (let i = 0; i < total; i++) {
-          const el = document.createElement('span');
+        for (let c = 0; c < cols; c++) {
+          const col = document.createElement('div');
           const depth = Math.random();
-          let cls = 'matrix-glyph';
-          let size = 14 + Math.floor(Math.random() * 5);
+          let colClass = 'matrix-col';
+          let fontSize = 14;
+          let colOp = 0.65;
 
           if (depth > 0.78) {
-            cls += ' bright';
-            size = 17 + Math.floor(Math.random() * 4);
-          } else if (depth < 0.35) {
-            cls += ' dim';
-            size = 11 + Math.floor(Math.random() * 4);
+            colClass += ' bright';
+            fontSize = 16;
+            colOp = 0.88;
+          } else if (depth < 0.32) {
+            colClass += ' dim';
+            fontSize = 12;
+            colOp = 0.38;
           }
 
-          el.className = cls;
-          el.textContent = chars[Math.floor(Math.random() * chars.length)];
+          col.className = colClass;
+          col.style.left = (c * colStep + 8) + 'px';
+          col.style.fontSize = fontSize + 'px';
+          col.style.setProperty('--col-op', colOp);
 
-          const x = Math.floor(Math.random() * Math.max(20, vw - 30));
-          const y = Math.floor(Math.random() * Math.max(20, vh - 170));
-          const duration = (0.9 + Math.random() * 1.0).toFixed(2) + 's';
-          const delay = (Math.random() * 2.2).toFixed(2) + 's';
+          // سرعة نزول سريعة ومختلفة قليلاً لكل خط عمودي
+          const duration = (1.1 + Math.random() * 1.3).toFixed(2) + 's';
+          const delay = (-Math.random() * 2.5).toFixed(2) + 's';
+          col.style.animationDuration = duration;
+          col.style.animationDelay = delay;
 
-          el.style.left = x + 'px';
-          el.style.top = y + 'px';
-          el.style.fontSize = size + 'px';
-          el.style.animationDuration = duration;
-          el.style.animationDelay = delay;
+          const length = 10 + Math.floor(Math.random() * 10);
+          for (let r = 0; r < length; r++) {
+            const s = document.createElement('span');
+            s.className = r === length - 1 ? 'glyph-head' : 'glyph-body';
+            s.textContent = chars[Math.floor(Math.random() * chars.length)];
+            col.appendChild(s);
+          }
 
-          frag.appendChild(el);
+          frag.appendChild(col);
         }
 
         container.appendChild(frag);
