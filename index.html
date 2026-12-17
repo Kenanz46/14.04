@@ -60,34 +60,36 @@
         const container = document.getElementById('matrixBg');
         if (!container) return;
 
-        const glyphs = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン01';
-        const count = 55;
-        const w = window.innerWidth || 1280;
-        const h = window.innerHeight || 720;
+        const chars = [
+          'ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ',
+          'サ', 'シ', 'ス', 'セ', 'ソ', 'タ', 'チ', 'ツ', 'テ', 'ト',
+          'ナ', 'ニ', 'ヌ', 'ネ', 'ノ', 'ハ', 'ヒ', 'フ', 'ヘ', 'ホ',
+          'マ', 'ミ', 'ム', 'メ', 'モ', 'ヤ', 'ユ', 'ヨ', 'ラ', 'リ',
+          'ル', 'レ', 'ロ', 'ワ', '0', '1'
+        ];
+        const total = 50;
+        const vw = window.innerWidth || 1024;
+        const vh = window.innerHeight || 720;
         const frag = document.createDocumentFragment();
 
-        for (let i = 0; i < count; i++) {
-          const span = document.createElement('span');
-          span.className = 'matrix-glyph';
-          span.textContent = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        for (let i = 0; i < total; i++) {
+          const el = document.createElement('span');
+          el.className = 'matrix-glyph';
+          el.textContent = chars[Math.floor(Math.random() * chars.length)];
 
-          const gx = Math.floor(Math.random() * Math.max(40, w - 30));
-          const gyStart = Math.floor(Math.random() * Math.max(60, h - 130));
-          const drop = 45 + Math.floor(Math.random() * 85);
-          const size = 12 + Math.floor(Math.random() * 8);
-          const peak = (0.25 + Math.random() * 0.45).toFixed(2);
-          const dur = (1.4 + Math.random() * 2.6).toFixed(2) + 's';
-          const delay = (-Math.random() * 4).toFixed(2) + 's';
+          const x = Math.floor(Math.random() * Math.max(20, vw - 40));
+          const y = Math.floor(Math.random() * Math.max(20, vh - 120));
+          const size = 13 + Math.floor(Math.random() * 8);
+          const duration = (1.6 + Math.random() * 2.4).toFixed(2) + 's';
+          const delay = (Math.random() * 3.5).toFixed(2) + 's';
 
-          span.style.fontSize = size + 'px';
-          span.style.setProperty('--gx', gx + 'px');
-          span.style.setProperty('--gy-start', gyStart + 'px');
-          span.style.setProperty('--g-drop', drop + 'px');
-          span.style.setProperty('--g-peak', peak);
-          span.style.animationDuration = dur;
-          span.style.animationDelay = delay;
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+          el.style.fontSize = size + 'px';
+          el.style.animationDuration = duration;
+          el.style.animationDelay = delay;
 
-          frag.appendChild(span);
+          frag.appendChild(el);
         }
 
         container.appendChild(frag);
