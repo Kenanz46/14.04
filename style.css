@@ -1,108 +1,31 @@
-/* ================================
-1. الأساسيات والواجهة العامة
-   ================================ */
+/* ==========================================================================
+   1. الأساسيات والخطوط
+   ========================================================================== */
 html,
 body {
   height: 100%;
   margin: 0;
+  padding: 0;
   background-color: #000000;
-  color: #ffffff;
-  overflow: hidden;
-}
-
-a {
-  text-decoration: none;
-}
-
-/* ================================
-2. شعار / صورة دائرية ثابتة بالزاوية + إيسترايغ سينمائي
-   ================================ */
-.rabbit-trigger {
-  position: fixed;
-  right: clamp(14px, 2.2vw, 28px);
-  bottom: clamp(14px, 2.2vw, 28px);
-  z-index: 10;
-  display: inline-block;
-  cursor: pointer;
-  outline: none;
-}
-
-.corner-badge {
-  position: relative;
-  display: block;
-  width: clamp(54px, 7vw, 88px);
-  height: clamp(54px, 7vw, 88px);
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
-  user-select: none;
-  background-color: #020804;
-  border: 2px solid rgba(0, 255, 65, 0.55);
-  box-shadow:
-    0 0 0 3px rgba(0, 0, 0, 0.75),
-    0 0 14px rgba(0, 255, 65, 0.28),
-    inset 0 0 8px rgba(0, 0, 0, 0.65);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.45s ease;
-  will-change: transform;
-}
-
-.rabbit-whisper {
-  position: fixed;
-  right: calc(clamp(14px, 2.2vw, 28px) + clamp(64px, 8vw, 104px));
-  bottom: calc(clamp(14px, 2.2vw, 28px) + clamp(16px, 2.5vw, 30px));
-  font-family: monospace;
-  font-size: 13px;
-  letter-spacing: 0.4px;
   color: #00ff41;
-  background: rgba(0, 18, 6, 0.85);
-  border: 1px solid rgba(0, 255, 65, 0.35);
-  padding: 6px 12px;
-  border-radius: 6px;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(12px) translateY(6px) scale(0.96);
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-              letter-spacing 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 50;
-  white-space: nowrap;
+  font-family: 'Lucida Console', 'Courier New', 'Menlo', monospace;
+  overflow: hidden;
+  user-select: none;
 }
 
-.rabbit-trigger:hover .corner-badge,
-.rabbit-trigger:focus-visible .corner-badge,
-.rabbit-trigger:focus-within .corner-badge {
-  transform: scale(1.14) rotate(-4deg);
-  border-color: rgba(0, 255, 65, 0.9);
-  box-shadow:
-    0 0 0 3px rgba(0, 0, 0, 0.85),
-    0 0 22px rgba(0, 255, 65, 0.5),
-    inset 0 0 8px rgba(0, 0, 0, 0.65);
-}
-
-.rabbit-trigger:hover .rabbit-whisper,
-.rabbit-trigger:focus-visible .rabbit-whisper,
-.rabbit-trigger:focus-within .rabbit-whisper {
-  opacity: 1;
-  transform: translateX(0) translateY(0) scale(1);
-  letter-spacing: 1.3px;
-}
-
-/* ================================
-3. خلفية المصفوفة (CSS Matrix)
-   ================================ */
+/* ==========================================================================
+   2. خلفية المصفوفة (Matrix Digital Rain)
+   ========================================================================== */
 .matrix-bg {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   background:
-    radial-gradient(circle at 50% 35%, rgba(0, 255, 65, 0.05), transparent 65%),
+    radial-gradient(circle at 50% 40%, rgba(0, 255, 65, 0.04), transparent 75%),
     #000000;
   overflow: hidden;
   pointer-events: none;
-  user-select: none;
-  perspective: 700px;
+  perspective: 800px;
 }
 
 .matrix-bg::after {
@@ -113,8 +36,8 @@ a {
     to bottom,
     rgba(0, 0, 0, 0) 0px,
     rgba(0, 0, 0, 0) 2px,
-    rgba(0, 0, 0, 0.16) 3px,
-    rgba(0, 0, 0, 0.16) 4px
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
   );
   pointer-events: none;
 }
@@ -124,10 +47,9 @@ a {
   top: -135%;
   writing-mode: vertical-rl;
   text-orientation: upright;
-  font-family: monospace;
   font-weight: 800;
   line-height: 1.12;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   white-space: nowrap;
   will-change: transform;
 
@@ -144,55 +66,260 @@ a {
   color: #00e639;
 
   animation: matrixFall3D linear infinite;
+  opacity: 0.45;
 }
 
-.s1  { left: 2%;   font-size: 17px; filter: drop-shadow(0 0 5px rgba(0,255,65,.32)); --z: 40px;  animation-duration: 8.5s;  animation-delay: -2s; }
-.s2  { left: 8.5%; font-size: 13px; filter: drop-shadow(0 0 2px rgba(0,255,65,.14)); --z: -80px; animation-duration: 13.5s; animation-delay: -8s; }
-.s3  { left: 15%;  font-size: 19px; filter: drop-shadow(0 0 6px rgba(0,255,65,.42)); --z: 70px;  animation-duration: 7.2s;  animation-delay: -4s; }
-.s4  { left: 22%;  font-size: 14px; filter: drop-shadow(0 0 3px rgba(0,255,65,.18)); --z: -50px; animation-duration: 12.2s; animation-delay: -10s; }
-.s5  { left: 29%;  font-size: 17px; filter: drop-shadow(0 0 5px rgba(0,255,65,.35)); --z: 30px;  animation-duration: 8.8s;  animation-delay: -1.5s; }
-.s6  { left: 36%;  font-size: 13px; filter: drop-shadow(0 0 2px rgba(0,255,65,.14)); --z: -90px; animation-duration: 14s;    animation-delay: -6.5s; }
-.s7  { left: 43%;  font-size: 18px; filter: drop-shadow(0 0 6px rgba(0,255,65,.38)); --z: 55px;  animation-duration: 9.4s;  animation-delay: -3.5s; }
-.s8  { left: 50%;  font-size: 15px; filter: drop-shadow(0 0 4px rgba(0,255,65,.24)); --z: -20px; animation-duration: 11s;    animation-delay: -7.5s; }
-.s9  { left: 57%;  font-size: 19px; filter: drop-shadow(0 0 6px rgba(0,255,65,.42)); --z: 75px;  animation-duration: 7.8s;  animation-delay: -5s; }
-.s10 { left: 64%;  font-size: 13px; filter: drop-shadow(0 0 2px rgba(0,255,65,.14)); --z: -70px; animation-duration: 13s;    animation-delay: -9.5s; }
-.s11 { left: 71%;  font-size: 17px; filter: drop-shadow(0 0 5px rgba(0,255,65,.35)); --z: 35px;  animation-duration: 9s;    animation-delay: -2.8s; }
-.s12 { left: 78%;  font-size: 14px; filter: drop-shadow(0 0 3px rgba(0,255,65,.2));  --z: -40px; animation-duration: 11.8s; animation-delay: -6s; }
-.s13 { left: 85%;  font-size: 18px; filter: drop-shadow(0 0 6px rgba(0,255,65,.4));  --z: 60px;  animation-duration: 8s;    animation-delay: -4.2s; }
-.s14 { left: 92%;  font-size: 13px; filter: drop-shadow(0 0 2px rgba(0,255,65,.14)); --z: -85px; animation-duration: 14.2s; animation-delay: -11s; }
+/* توزيع الشلالات على الشاشة */
+.s1  { left: 2%;   font-size: 16px; filter: drop-shadow(0 0 5px rgba(0,255,65,.3)); --z: 40px;  animation-duration: 8.5s;  animation-delay: -2s; }
+.s2  { left: 8.5%; font-size: 12px; filter: drop-shadow(0 0 2px rgba(0,255,65,.14)); --z: -80px; animation-duration: 13.5s; animation-delay: -8s; }
+.s3  { left: 15%;  font-size: 18px; filter: drop-shadow(0 0 6px rgba(0,255,65,.4));  --z: 70px;  animation-duration: 7.2s;  animation-delay: -4s; }
+.s4  { left: 22%;  font-size: 13px; filter: drop-shadow(0 0 3px rgba(0,255,65,.18)); --z: -50px; animation-duration: 12.2s; animation-delay: -10s; }
+.s5  { left: 29%;  font-size: 16px; filter: drop-shadow(0 0 5px rgba(0,255,65,.3));  --z: 30px;  animation-duration: 8.8s;  animation-delay: -1.5s; }
+.s6  { left: 36%;  font-size: 12px; filter: drop-shadow(0 0 2px rgba(0,255,65,.14)); --z: -90px; animation-duration: 14s;    animation-delay: -6.5s; }
+.s7  { left: 43%;  font-size: 17px; filter: drop-shadow(0 0 6px rgba(0,255,65,.35)); --z: 55px;  animation-duration: 9.4s;  animation-delay: -3.5s; }
+.s8  { left: 50%;  font-size: 14px; filter: drop-shadow(0 0 4px rgba(0,255,65,.2));  --z: -20px; animation-duration: 11s;    animation-delay: -7.5s; }
+.s9  { left: 57%;  font-size: 18px; filter: drop-shadow(0 0 6px rgba(0,255,65,.4));  --z: 75px;  animation-duration: 7.8s;  animation-delay: -5s; }
+.s10 { left: 64%;  font-size: 12px; filter: drop-shadow(0 0 2px rgba(0,255,65,.14)); --z: -70px; animation-duration: 13s;    animation-delay: -9.5s; }
+.s11 { left: 71%;  font-size: 16px; filter: drop-shadow(0 0 5px rgba(0,255,65,.3));  --z: 35px;  animation-duration: 9s;    animation-delay: -2.8s; }
+.s12 { left: 78%;  font-size: 13px; filter: drop-shadow(0 0 3px rgba(0,255,65,.2));  --z: -40px; animation-duration: 11.8s; animation-delay: -6s; }
+.s13 { left: 85%;  font-size: 17px; filter: drop-shadow(0 0 6px rgba(0,255,65,.35)); --z: 60px;  animation-duration: 8s;    animation-delay: -4.2s; }
+.s14 { left: 92%;  font-size: 12px; filter: drop-shadow(0 0 2px rgba(0,255,65,.14)); --z: -85px; animation-duration: 14.2s; animation-delay: -11s; }
 
 @keyframes matrixFall3D {
-  0% {
-    transform: translate3d(0, 0, var(--z, 0px));
-  }
-  100% {
-    transform: translate3d(0, 235vh, var(--z, 0px));
-  }
+  0% { transform: translate3d(0, 0, var(--z, 0px)); }
+  100% { transform: translate3d(0, 235vh, var(--z, 0px)); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .matrix-stream {
-    animation: none;
-    top: 0;
-    transform: translate3d(0, 0, var(--z, 0px));
-  }
+/* ==========================================================================
+   3. شريط الحالة العلوي (Top Status Bar)
+   ========================================================================== */
+.top-status-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  background: rgba(0, 10, 3, 0.85);
+  border-bottom: 1px solid rgba(0, 255, 65, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* ================================
-4. كونسول السجلات الخاص بـ wobkot
-   ================================ */
+.status-left {
+  color: #00ff41;
+  font-weight: bold;
+}
+
+.status-right .badge {
+  color: #7dff9e;
+  margin-left: 14px;
+}
+
+/* ==========================================================================
+   4. بطاقة الـ Breach المركزية
+   ========================================================================== */
+.breach-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  width: 90%;
+  max-width: 620px;
+  background: rgba(4, 16, 7, 0.82);
+  border: 1px solid rgba(0, 255, 65, 0.45);
+  border-radius: 4px;
+  padding: 30px;
+  box-shadow: 
+    0 0 25px rgba(0, 255, 65, 0.22),
+    inset 0 0 15px rgba(0, 255, 65, 0.1);
+  transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.breach-container.is-collapsing {
+  transform: translate(-50%, -50%) scale(0.75);
+  opacity: 0;
+  filter: blur(10px);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+  padding-bottom: 15px;
+}
+
+.glitch-text {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #00ff41;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+}
+
+.sub-header {
+  font-size: 10px;
+  color: #7dff9e;
+  margin-top: 6px;
+  letter-spacing: 1.2px;
+}
+
+.button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+.breach-btn {
+  background: rgba(0, 230, 57, 0.12);
+  color: #7dff9e;
+  border: 1px solid rgba(0, 255, 65, 0.7);
+  border-radius: 3px;
+  padding: 16px 42px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.18);
+}
+
+.breach-btn:hover {
+  background: rgba(0, 255, 65, 0.25);
+  box-shadow: 0 0 25px rgba(0, 255, 65, 0.45);
+  border-color: #00ff41;
+  transform: scale(1.03);
+}
+
+.breach-btn .chevrons {
+  color: #00ff41;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.breach-btn.is-breaching {
+  animation: btnPulse 0.5s ease infinite alternate;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+@keyframes btnPulse {
+  0% { box-shadow: 0 0 15px rgba(0, 255, 65, 0.3); }
+  100% { box-shadow: 0 0 35px rgba(0, 255, 65, 0.8); }
+}
+
+.card-footer {
+  text-align: center;
+  font-size: 10px;
+  color: #008f24;
+}
+
+.manual-notice {
+  margin-bottom: 12px;
+  letter-spacing: 0.8px;
+}
+
+.meta-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+  color: rgba(0, 255, 65, 0.55);
+}
+
+/* ==========================================================================
+   5. الكونسول (wobkot output)
+   ========================================================================== */
 #console {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 38px 0 0 0;
   margin: 0;
-  padding: 20px 115px 20px 20px;
+  padding: 20px;
   font-size: 12px;
   line-height: 1.45;
-  overflow: auto;
   box-sizing: border-box;
   font-family: 'Lucida Console', 'Courier New', 'Menlo', monospace;
-  background-color: rgba(19, 20, 22, 0.72);
+  background-color: rgba(6, 14, 8, 0.86);
   color: #c1c2c5;
+  overflow-y: auto;
+  z-index: 2;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.hidden-console {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.visible-console {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   6. الشعار الدائري بالزاوية (The Rabbit Badge)
+   ========================================================================== */
+.rabbit-trigger {
+  position: fixed;
+  right: clamp(14px, 2.2vw, 28px);
+  bottom: clamp(14px, 2.2vw, 28px);
+  z-index: 10;
+  display: inline-block;
+  cursor: pointer;
+  outline: none;
+}
+
+.corner-badge {
+  width: clamp(52px, 6.5vw, 76px);
+  height: clamp(52px, 6.5vw, 76px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(0, 255, 65, 0.55);
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, 0.75),
+    0 0 14px rgba(0, 255, 65, 0.3),
+    inset 0 0 8px rgba(0, 0, 0, 0.65);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s ease;
+}
+
+.rabbit-whisper {
+  position: fixed;
+  right: calc(clamp(14px, 2.2vw, 28px) + clamp(62px, 7.5vw, 92px));
+  bottom: calc(clamp(14px, 2.2vw, 28px) + clamp(14px, 2vw, 24px));
+  font-size: 11px;
+  color: #00ff41;
+  background: rgba(0, 18, 6, 0.9);
+  border: 1px solid rgba(0, 255, 65, 0.35);
+  padding: 5px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  white-space: nowrap;
+}
+
+.rabbit-trigger:hover .corner-badge,
+.rabbit-trigger:focus-visible .corner-badge {
+  transform: scale(1.1) rotate(-3deg);
+  border-color: rgba(0, 255, 65, 0.85);
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.5);
+}
+
+.rabbit-trigger:hover .rabbit-whisper,
+.rabbit-trigger:focus-visible .rabbit-whisper {
+  opacity: 1;
+  transform: translateX(0);
 }
