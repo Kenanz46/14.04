@@ -14,7 +14,7 @@ body {
 }
 
 /* ==========================================================================
-   2. خلفية المصفوفة - شيفت عامودي فقط مع 3 نقاط بداية و3 نقاط نهاية (GPU)
+   2. خلفية المصفوفة - شيفت عامودي عند نهاية الدورة فقط (GPU)
    ========================================================================== */
 .matrix-bg {
   position: fixed;
@@ -42,7 +42,7 @@ body {
   opacity: 0;
   transform: translate3d(0, var(--y-start, 0px), 0);
   will-change: transform, opacity;
-  animation-name: glyphVerticalShift;
+  animation-name: glyphCycleVertical;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
@@ -55,18 +55,22 @@ body {
   color: #007d1f;
 }
 
-@keyframes glyphVerticalShift {
+@keyframes glyphCycleVertical {
   0% {
     opacity: 0;
     transform: translate3d(0, var(--y-start, 0px), 0);
   }
-  20% {
+  15% {
     opacity: var(--cell-op, 0.75);
-    transform: translate3d(0, calc(var(--y-start, 0px) + (var(--y-end, 80px) - var(--y-start, 0px)) * 0.25), 0);
+    transform: translate3d(0, calc(var(--y-start, 0px) + (var(--y-end, 80px) - var(--y-start, 0px)) * 0.2), 0);
   }
-  65% {
+  75% {
     opacity: var(--cell-op, 0.75);
-    transform: translate3d(0, calc(var(--y-start, 0px) + (var(--y-end, 80px) - var(--y-start, 0px)) * 0.72), 0);
+    transform: translate3d(0, calc(var(--y-start, 0px) + (var(--y-end, 80px) - var(--y-start, 0px)) * 0.82), 0);
+  }
+  99% {
+    opacity: 0;
+    transform: translate3d(0, var(--y-end, 80px), 0);
   }
   100% {
     opacity: 0;
