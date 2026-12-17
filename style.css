@@ -14,7 +14,7 @@ body {
 }
 
 /* ==========================================================================
-   2. خلفية المصفوفة - خطوط عمودية نظامية متساوية وسريعة (GPU)
+   2. خلفية المصفوفة - أعمدة نظامية وكل رمز داخلها لحاله (GPU)
    ========================================================================== */
 .matrix-bg {
   position: fixed;
@@ -28,56 +28,53 @@ body {
 .matrix-col {
   position: fixed;
   top: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1.22;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.matrix-cell {
+  position: absolute;
+  left: 0;
+  line-height: 1;
   font-weight: 700;
+  color: #00e639;
   opacity: 0;
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
-  animation-name: matrixColDrop;
+  animation-name: cellDropFade;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-.matrix-col.bright .glyph-head {
-  color: #c8ffd6;
+.matrix-cell.bright {
+  color: #b8ffca;
 }
 
-.matrix-col .glyph-head {
-  color: #7dff9e;
-}
-
-.matrix-col .glyph-body {
-  color: #00e639;
-}
-
-.matrix-col.dim .glyph-body {
+.matrix-cell.dim {
   color: #007d1f;
 }
 
-@keyframes matrixColDrop {
+@keyframes cellDropFade {
   0% {
     opacity: 0;
-    transform: translate3d(0, -18%, 0);
+    transform: translate3d(0, 0, 0);
   }
-  12% {
-    opacity: var(--col-op, 0.75);
-    transform: translate3d(0, 4%, 0);
+  20% {
+    opacity: var(--cell-op, 0.75);
+    transform: translate3d(0, 14px, 0);
   }
-  82% {
-    opacity: var(--col-op, 0.75);
-    transform: translate3d(0, 88%, 0);
+  75% {
+    opacity: var(--cell-op, 0.75);
+    transform: translate3d(0, 48px, 0);
   }
   100% {
     opacity: 0;
-    transform: translate3d(0, 108%, 0);
+    transform: translate3d(0, 66px, 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .matrix-col {
+  .matrix-cell {
     animation: none;
     opacity: 0.25;
     transform: translate3d(0, 0, 0);
