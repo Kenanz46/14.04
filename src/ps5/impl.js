@@ -78,8 +78,8 @@ function patch_proc(p, kp) {
 }
 
 async function post_jailbreak() {
-  const kexp_u8 = await load_file('src/ps5/kexp.bin');
-  const elfldr_u8 = await load_file('src/ps5/elfldr.elf');
+  const kexp_u8 = await load_file('src/ps5/kexp-v0.8-24cf6e5.bin');
+  const elfldr_u8 = await load_file('src/ps5/elfldr-v0.28.elf');
 
   const kexp_addr = kexp_u8.buffer.data();
   const kexp_page_size = kexp_u8.length.alignUp(PAGE_SIZE);
