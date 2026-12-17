@@ -18,17 +18,12 @@ A custom **PS4 GoldHEN WebKit Exploit Host** designed with a dark **Matrix** vis
 
 ## Supported Firmware
 
-<details>
-<summary>supported firmwares</summary>
-
-- **5.05 – 5.07**
-- **7.00 – 8.52**
-- **9.00 – 9.60**
-- **10.00 – 11.02**
-- **11.50 – 11.52**
-- **12.00 – 14.02**
-
-</details>
+1. **5.05 – 5.07**
+2. **7.00 – 8.52**
+3. **9.00 – 9.60**
+4. **10.00 – 11.02**
+5. **11.50 – 11.52**
+6. **12.00 – 14.02**
 
 ## Key Features
 
