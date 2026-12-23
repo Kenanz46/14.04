@@ -1,5 +1,6 @@
 # 𝔽𝕦𝕔𝕜𝕚𝕟𝕘𝔽𝕒𝕤𝕥
-# PS4 [5.05] 7.00 - 14.04 FW GoldHEN Host
+# PS4 [5.05] 7.00 - 14.04 FW Host
+# GoldHen + PS4HEN + NexHEN
 ### Designed by **The Bunny (`^w^`)**
 
 > *"Wake up, Neo... Follow the white rabbit."*
