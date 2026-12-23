@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>WebBunny</title>
+    <meta name="description"
+        content="WebBunny is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04." />
+    <meta name="author" content="The Bunny">
+    <meta name="keywords"
+        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
+
+    <!-- Facebook / Discord / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="WebBunny">
+    <meta property="og:description"
+        content="WebBunny is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04.">
+    <meta property="og:image" content="http://kenanz46.github.io/14.04/includes/assets/icons/icon.ico">
+    <meta property="og:url" content="http://kenanz46.github.io/14.04/">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="WebBunny">
+    <meta name="twitter:description"
+        content="WebBunny is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.04.">
+    <meta name="twitter:image" content="http://kenanz46.github.io/14.04/includes/assets/icons/icon.ico">
+    <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" id="main-stylesheet" href="">
+    <link rel="stylesheet" id="color-stylesheet" href="">
+    <script>
+        // Prevent "Theme Flash" by applying the href before the body renders
+        var savedTheme = localStorage.getItem('theme') || "index";
+        var savedColor = localStorage.getItem('color') || "default";
+        if (savedTheme) {
+            document.getElementById('main-stylesheet').setAttribute('href', './includes/css/layouts/' + savedTheme + '.css');
+        }
+        if (savedColor) {
+            document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
+        }
+        var rtlLangs = ["ar", "fa"];
+        if (rtlLangs.indexOf(localStorage.getItem('language')) !== -1)
+            document.dir = "rtl";
+        else
+            document.dir = "ltr";
+
+        // redirect to http request
+        var goToHttps = localStorage.getItem("dontHTTPS") != "1";
+        var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
+        var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
+        var isCurrentHTTPS = window.location.protocol === 'https:';
+        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
+            if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
+                window.abortLoading = true;
+                window.location.href = "http://kenanz46.github.io/14.04";
+            } else {
+                localStorage.setItem("dontHTTPS", "1");
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-900 text-white synthwave-body">
+    <main class="mainContainer synthwave-main">
+        <section id="initial-screen" class="relative flex flex-col items-center justify-between min-h-screen p-6 transition-opacity duration-700 opacity-100">
+            <!-- Top HUD Header -->
+            <header class="synthwave-topbar w-full flex items-center justify-between z-10">
+                <div class="synthwave-brand">
+                    <div class="synthwave-title-row">
+                        <span class="synthwave-dot"></span>
+                        <span class="synthwave-title">WEB_BUNNY // PS4 HOST</span>
+                    </div>
+                    <div class="compatibilityMessage">
+                        <p id="PS4FW" class="text-white/70 text-sm">-</p>
+                        <p id="exploitChainLabel" class="hidden">-</p>
+                    </div>
+                </div>
+
+                <div class="synthwave-actions flex items-center space-x-3 rtl:space-x-reverse">
+                    <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                        <button onclick="settingsPopup()"
+                            class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                            title="Settings">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="bi bi-gear" viewBox="0 0 16 16">
+                                <path
+                                    d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                                <path
+                                    d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                            </svg>
+                        </button>
+                        <button onclick="aboutPopup()"
+                            class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                            title="About">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                viewBox="0 0 512 512">
+                                <path
+                                    d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <button id="updateCache"
+                        class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
+                        Update Cache
+                    </button>
+                    <button type="button" id="openPayloadsDrawerBtn" class="synthwave-drawer-trigger"
+                        aria-controls="payloadsDrawer" aria-expanded="false">
+                        <span>PAYLOADS</span>
+                        <span class="synthwave-drawer-bars" aria-hidden="true">☰</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Center Stage: Animated PS Launch Ring + HEN Flavor + Auto-Load + Success Rate -->
+            <div class="synthwave-center-stage flex flex-col items-center justify-center">
+                <button id="pslogo" type="button" class="synthwave-launch-btn" aria-label="Start Jailbreak">
+                    <div class="synthwave-sun-ring" aria-hidden="true"></div>
+                    <span id="ps-logo-container" class="synthwave-ring-core" style="overflow: hidden; padding: 0;">
+                        <img id="ps-logo" src="./includes/assets/icons/logo.jpg" alt="Start Jailbreak"
+                            class="w-full h-full object-cover rounded-full"
+                            style="width: 100%; height: 100%; object-fit: cover; border-radius: 9999px; margin: 0 !important; display: block;">
+                    </span>
+                </button>
+
+                <h3 class="text-white/80 text-base mt-3" id="click-to-start-text"></h3>
+
+                <button onclick="clearInterval(autoJbInterval);"
+                    class="hidden mt-2 bg-red-600 hover:bg-red-700 p-2 rounded font-semibold transition-colors"
+                    id="stopAutoJb">
+                    Stop Auto Jailbreak
+                </button>
+
+                <!-- Compact HEN Flavor Selector (Preserved & Functional) -->
+                <div id="choosejb-initial" class="synthwave-hen-bar">
+                    <h3 class="sr-only">Choose your HEN flavor</h3>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <label class="synthwave-hen-pill cursor-pointer" id="goldhen-label-initial">
+                            <input type="radio" name="hen" value="GoldHEN" onchange="saveJbFlavor(this.name, this.value)">
+                            <span>GoldHEN</span>
+                        </label>
+                        <label class="synthwave-hen-pill cursor-pointer" id="PS4HEN-label-initial">
+                            <input type="radio" name="hen" value="PS4HEN" onchange="saveJbFlavor(this.name, this.value)">
+                            <span>PS4HEN</span>
+                        </label>
+                        <label class="synthwave-hen-pill cursor-pointer" id="nexHEN-label-initial">
+                            <input type="radio" name="hen" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)">
+                            <span>nexHEN</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Auto-Load Toggle + Floating Success Rate Strip -->
+                <div class="synthwave-status-dock">
+                    <label class="synthwave-autoload-toggle" title="Auto-Load Jailbreak">
+                        <input type="checkbox" id="quickAutoJbToggle" onchange="setAutoJb(this.checked); syncAutoJbUI(this.checked);">
+                        <span>AUTO-LOAD</span>
+                    </label>
+                    <span class="synthwave-sep">•</span>
+                    <button id="successRate" type="button" class="synthwave-stat-btn" onclick="clearStats()">
+                        Success rate
+                    </button>
+                </div>
+
+                <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
+                    href="http://kenanz46.github.io/14.04" style="text-decoration: none;">
+                    Load payloads using a PayLoader - External link
+                </a>
+            </div>
+
+            <!-- Footer Bar -->
+            <footer class="synthwave-footer w-full flex items-center justify-between text-xs text-white/70">
+                <div class="flex items-center gap-4">
+                    <span><i class="synthwave-led synthwave-led-ok"></i> SYSTEM READY</span>
+                    <span><i class="synthwave-led synthwave-led-warn"></i> OFFLINE CACHE READY</span>
+                </div>
+                <span class="white-rabbit-badge" style="display: inline-flex; align-items: center; gap: 8px;">
+    <img src="./includes/assets/icons/icon.ico" alt="White Rabbit"
+        class="white-rabbit-icon"
+        style="width: 22px; height: 22px; border-radius: 6px; object-fit: cover; border: 1px solid rgba(34, 197, 94, 0.45); box-shadow: 0 0 8px rgba(15, 81, 50, 0.85), 0 0 14px rgba(20, 184, 166, 0.35); filter: contrast(1.12) brightness(1.08);">
+    <span>Follow the white rabbit!</span>
+</span>
+            </footer>
+
+            <!-- Hidden legacy scroll trigger stub -->
+            <button id="scrollDown" class="hidden" aria-hidden="true"></button>
+        </section>
+
+        <!-- Slide-over Payloads Drawer -->
+        <div id="payloadsBackdrop" class="synthwave-drawer-backdrop hidden" aria-hidden="true"></div>
+        <aside id="payloadsDrawer" class="synthwave-drawer" aria-hidden="true" aria-labelledby="payloads-section-title">
+            <div class="synthwave-drawer-head">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-xl font-semibold" id="payloads-section-title">Payloads</h2>
+                    <header class="flex space-x-3 rtl:space-x-reverse hidden" id="header2">
+                        <button onclick="settingsPopup()"
+                            class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                            title="Settings">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
+                                class="bi bi-gear" viewBox="0 0 16 16">
+                                <path
+                                    d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                                <path
+                                    d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                            </svg>
+                        </button>
+                        <button onclick="aboutPopup()"
+                            class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                            title="About">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
+                                viewBox="0 0 512 512">
+                                <path
+                                    d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z" />
+                            </svg>
+                        </button>
+                    </header>
+                </div>
+                <button type="button" id="closePayloadsDrawerBtn" class="synthwave-close-btn" aria-label="Close Payloads">✕</button>
+            </div>
+
+            <div id="payloadsSection" class="gap-4 bg-gray-800 p-4 rounded-lg flex flex-col h-full">
+                <div class="flex items-center flex-col gap-2">
+                    <input type="text" id="ps4IpInput" title="PS4's IP (can be generated if the URL isn't localhost or 127.0.0.1)"
+                        class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center"
+                        placeholder="PS4 IP Address">
+                    <select style="background: transparent;" id="ps4FwSelect"
+                        class="hidden p-1 text-center rounded font-semibold transition-colors text-white">
+                        <option selected hidden>PS4 FW</option>
+                        <option value="4.50">4.50</option>
+                        <option value="4.55">4.55</option>
+                        <option value="4.70">4.70</option>
+                        <option value="4.71">4.71</option>
+                        <option value="4.72">4.72</option>
+                        <option value="4.73">4.73</option>
+                        <option value="4.74">4.74</option>
+                        <option value="5.00">5.00</option>
+                        <option value="5.01">5.01</option>
+                        <option value="5.03">5.03</option>
+                        <option value="5.05">5.05</option>
+                        <option value="5.07">5.07</option>
+                        <option value="5.50">5.50</option>
+                        <option value="5.53">5.53</option>
+                        <option value="5.55">5.55</option>
+                        <option value="5.56">5.56</option>
+                        <option value="6.00">6.00</option>
+                        <option value="6.02">6.02</option>
+                        <option value="6.20">6.20</option>
+                        <option value="6.50">6.50</option>
+                        <option value="6.51">6.51</option>
+                        <option value="6.70">6.70</option>
+                        <option value="6.71">6.71</option>
+                        <option value="6.72">6.72</option>
+                        <option value="7.00">7.00</option>
+                        <option value="7.01">7.01</option>
+                        <option value="7.02">7.02</option>
+                        <option value="7.50">7.50</option>
+                        <option value="7.51">7.51</option>
+                        <option value="7.55">7.55</option>
+                        <option value="8.00">8.00</option>
+                        <option value="8.01">8.01</option>
+                        <option value="8.03">8.03</option>
+                        <option value="8.50">8.50</option>
+                        <option value="8.52">8.52</option>
+                        <option value="9.00">9.00</option>
+                        <option value="9.03">9.03</option>
+                        <option value="9.04">9.04</option>
+                        <option value="9.50">9.50</option>
+                        <option value="9.51">9.51</option>
+                        <option value="9.60">9.60</option>
+                        <option value="10.00">10.00</option>
+                        <option value="10.01">10.01</option>
+                        <option value="10.50">10.50</option>
+                        <option value="10.70">10.70</option>
+                        <option value="10.71">10.71</option>
+                        <option value="11.00">11.00</option>
+                        <option value="11.02">11.02</option>
+                        <option value="11.50">11.50</option>
+                        <option value="11.52">11.52</option>
+                        <option value="12.00">12.00</option>
+                        <option value="12.02">12.02</option>
+                        <option value="12.50">12.50</option>
+                        <option value="12.52">12.52</option>
+                        <option value="13.00">13.00</option>
+                        <option value="13.02">13.02</option>
+                        <option value="13.04">13.04</option>
+                        <option value="13.50">13.50</option>
+                        <option value="13.52">13.52</option>
+                        <option value="14.00">14.00</option>
+                        <option value="14.02">14.02</option>
+                        <option value="14.04">14.04</option>
+                        <option value="14.05">14.05</option>
+                    </select>
+                </div>
+
+                <div class="border-b border-gray-200 border-gray-700 w-full sticky top-0 bg-gray-800 z-10 tabs">
+                    <ul class="flex flex-wrap -mb-px text-sm font-medium text-center w-full" id="default-tab"
+                        data-tabs-toggle="#default-tab-content" role="tablist">
+                        <li class="flex-1" role="presentation">
+                            <button class="w-full inline-block p-4 border-b-2 rounded-t-lg" id="tools-tab"
+                                data-tabs-target="#tools" type="button" role="tab" aria-controls="tools"
+                                aria-selected="false">Tools</button>
+                        </li>
+                        <li class="flex-1" role="presentation">
+                            <button class="w-full inline-block p-4 border-b-2 rounded-t-lg" id="homebrew-tab"
+                                data-tabs-target="#homebrew" type="button" role="tab" aria-controls="homebrew"
+                                aria-selected="false">Homebrew</button>
+                        </li>
+                        <li class="flex-1" role="presentation">
+                            <button
+                                class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
+                                id="linux-tab" data-tabs-target="#linux" type="button" role="tab"
+                                aria-controls="linux" aria-selected="false">Linux</button>
+                        </li>
+                        <li id="advancedPayloadsTab" class="hidden flex-1" role="presentation">
+                            <button
+                                class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
+                                id="advanced-tab" data-tabs-target="#advanced" type="button" role="tab"
+                                aria-controls="advanced" aria-selected="false">Advanced</button>
+                        </li>
+                        <li class="hidden flex-1" id="customPayloadsTab" role="presentation">
+                            <button
+                                class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
+                                id="custom-tab" data-tabs-target="#custom" type="button" role="tab"
+                                aria-controls="custom" aria-selected="false">Custom</button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="payloadsGrid" class="space-y-3 overflow-y-auto flex-grow max-h-[calc(100vh-250px)]"
+                    style="overflow-x: hidden !important;">
+                    <div id="default-tab-content" class="bg-gray-800">
+                        <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="tools" role="tabpanel"
+                            aria-labelledby="tools-tab"></div>
+                        <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="homebrew" role="tabpanel"
+                            aria-labelledby="homebrew-tab"></div>
+                        <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="linux" role="tabpanel"
+                            aria-labelledby="linux-tab"></div>
+                        <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="advanced" role="tabpanel"
+                            aria-labelledby="advanced-tab"></div>
+                        <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="custom" role="tabpanel"
+                            aria-labelledby="custom-tab">
+                            <p class="text-sm text-white/80 mb-2" id="customPayloadUpload">Upload a custom payload file</p>
+                            <div class="flex gap-2">
+                                <input type="file" id="customPayloadInput" style="width: 150px;"
+                                    class="bg-gray-700 p-2 rounded flex-grow text-white border-transparent focus:ring-2 focus:ring-blue-500"
+                                    accept=".bin,.elf">
+                                <button id="sendCustomPayloadBtn" onclick="Loadpayloads('custom')"
+                                    class="hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20px"
+                                        shape-rendering="geometricPrecision" text-rendering="geometricPrecision"
+                                        image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"
+                                        viewBox="0 0 512 512.006">
+                                        <path fill="#fff" fill-rule="nonzero"
+                                            d="M11.671 160.968L498.394.692c8.503-3.038 15.951 4.41 12.915 12.915L351.027 500.328c-5.264 15.865-27.364 15.388-32.617-.357l-71.675-234.703-234.703-71.675c-15.889-5.275-16.073-27.373-.361-32.625zm13.952 16.188l226.175 69.064L465.84 32.177 25.623 177.156z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a hidden
+                    class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
+                    href="http://kenanz46.github.io/14.04" style="text-decoration: none;">
+                    Load payloads using a payload loader - External link
+                </a>
+            </div>
+        </aside>
+
+        <!-- Hidden DOM stubs to keep ui.* / cleanUp() / events.js intact without Debug Console -->
+        <section id="exploit-main-screen" class="hidden" aria-hidden="true">
+            <div id="exploitContainer">
+                <div id="exploit-status-panel">
+                    <div><h2 id="state">Exploit status</h2></div>
+                    <div id="DebugConsole" dir="ltr"><pre id="console"><center>--</center></pre></div>
+                    <div id="henSelection">
+                        <label id="goldhen-label-exploit"><input type="radio" name="hen2" value="GoldHEN" onchange="saveJbFlavor(this.name, this.value)"></label>
+                        <label id="PS4HEN-label-exploit"><input type="radio" name="hen2" value="PS4HEN" onchange="saveJbFlavor(this.name, this.value)"></label>
+                        <label id="nexHEN-label-exploit"><input type="radio" name="hen2" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)"></label>
+                    </div>
+                    <div id="exploitActions">
+                        <button id="exploitRun"><span id="exploitRunLabel">Click to start</span></button>
+                        <button id="autoJbTempStop" class="hidden">Pause Auto-Jailbreak Retries</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Popups (Preserved) -->
+    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
+        id="about-popup-overlay">
+        <div id="about-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+            <h2 class="text-2xl font-bold">About WebBunny</h2>
+            <div class="space-y-2 text-white/80">
+                <p>Version: 1.0</p>
+                <p>A feature rich exploit host to jailbreak your PS4</p>
+                <p>Hosted on GitHub</p>
+            </div>
+            <div id="PS4FWOK" class="mt-4">
+                <h3 class="text-l font-bold mb-4">Supported PS4 firmware</h3>
+                <div id="listfw" class="grid-cols-4 text-sm text-white/70 mb-4">
+                    <p id="fw450-507">4.50-5.07</p>
+                    <p id="fw67">6.7x</p>
+                    <p id="fw7">7.xx</p>
+                    <p id="fw8">8.xx</p>
+                    <p id="fw9">9.xx</p>
+                    <p id="fw10">10.xx</p>
+                    <p id="fw11">11.xx</p>
+                    <p id="fw12">12.xx</p>
+                    <p id="fw13">13.xx</p>
+                    <p id="fw140x">14.0x</p>
+                    <p id="fw1404">14.04</p>
+                </div>
+            </div>
+            <small id="payloaderFirmwareSemiSupported">
+                <i class="text-white/70">* Loading payloads through a HEN Payload Loader server is supported.</i>
+            </small>
+            <h3 class="text-l font-bold mt-4 mb-2" id="creditsHeader">Credits</h3>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mb-2">
+                <p>abc</p>
+                <p>sleirsgoevy</p>
+                <p>TheFlow</p>
+                <p>Flatz</p>
+                <p>Al Azif</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>Nathan Fargo</p>
+                <p>ufm42</p>
+                <p>Egycnq</p>
+                <p>Fire30</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>Jordy</p>
+                <p>Sonic-Iso</p>
+                <p>Feyzee61</p>
+                <p>Raw Game</p>
+                <p>m0zz</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>The Bunny</p>
+                <p>Dr.Yenyen</p>
+                <p>Teligin174</p>
+                <p>Payloads' devs</p>
+            </div>
+
+            <button onclick="aboutPopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-about">Close</button>
+        </div>
+    </div>
+
+    <!-- Settings popup -->
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+        id="settings-popup-overlay">
+        <div id="settings-popup"
+            class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4">WebBunny settings</h2>
+            <div id="chooseGoldHEN" class="mb-4">
+                <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
+                <div class="radio-group space-y-2">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="goldhen" value="GHv2.4b19.3" onchange="setGoldHENVer(this.value);">
+                        <p>GoldHEN v2.4b19.3 - </p>
+                        <pre id="latestVer"> Latest</pre>
+                    </label>
+                    <details>
+                        <summary>Other versions</summary>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b19" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b19</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.14</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.13"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.13</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.12"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.12</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.10"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.10</p>
+                        </label>
+                    </details>
+                </div>
+            </div>
+            <div id="chooseExploitChain" class="mb-4">
+                <h3 class="text-lg font-semibold mb-2" id="exploitChainTitle">Exploit Chain</h3>
+                <div class="radio-group space-y-2 flex flex-wrap">
+                    <label class="flex items-center text-white/80" id="modularLapseExp">
+                        <input type="radio" name="exploitChain" value="0" onchange="exploitChain(this.value);">
+                        <p id="modularLapse">PSFree Lapse Modular</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="bundleLapseExp">
+                        <input type="radio" name="exploitChain" value="1" onchange="exploitChain(this.value);">
+                        <p id="bundleLapse">PSFree Lapse Bundle</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="badHoistExp">
+                        <input type="radio" name="exploitChain" value="2" onchange="exploitChain(this.value);">
+                        <p id="badHoist">BadHoist</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="cssFontFaceNetCtrlExp">
+                        <input type="radio" name="exploitChain" value="3" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceNetCtrl">CSSFontFace Netctrl</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="cssFontFaceLapseExp">
+                        <input type="radio" name="exploitChain" value="4" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceLapse">CSSFontFace Lapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopKitLapseExp">
+                        <input type="radio" name="exploitChain" value="5" onchange="exploitChain(this.value);">
+                        <p id="slopKitLapse">Slopkit Lapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopKitNetCtrlExp">
+                        <input type="radio" name="exploitChain" value="6" onchange="exploitChain(this.value);">
+                        <p id="slopKitNetCtrl">Slopkit Netctrl</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="relapseExp">
+                        <input type="radio" name="exploitChain" value="7" onchange="exploitChain(this.value);">
+                        <p id="relapse">Slopkit Relapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="bpfDoubleFreeExp">
+                        <input type="radio" name="exploitChain" value="8" onchange="exploitChain(this.value);">
+                        <p id="bpfDoubleFree">Bpf Double Free</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopkitAfterglowExp">
+                        <input type="radio" name="exploitChain" value="9" onchange="exploitChain(this.value);">
+                        <p id="slopkitAfterglow">Slopkit Afterglow</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="wobkotLapseExp">
+                        <input type="radio" name="exploitChain" value="10" onchange="exploitChain(this.value);">
+                        <p id="wobkotLapse">Wobkot lapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="wobkotAfterglowExp">
+                        <input type="radio" name="exploitChain" value="11" onchange="exploitChain(this.value);">
+                        <p id="wobkotAfterglow">Wobkot Afterglow</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="cssFontFaceAfterglow6xxExp">
+                        <input type="radio" name="exploitChain" value="12" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceAfterglow6xx">CSSFontFace Afterglow 6.xx</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopkitBlackpoolExp">
+                        <input type="radio" name="exploitChain" value="13" onchange="exploitChain(this.value);">
+                        <p id="slopkitBlackpool">Slopkit Blackpool</p>
+                    </label>
+                </div>
+            </div>
+            <div id="advancedPayloads" class="mb-6">
+                <h3 class="text-lg font-semibold mb-2" id="optionsHeader">Options</h3>
+                <div class="radio-group flex flex-wrap mb-4">
+                    <label class="flex items-center text-white/80">
+                        <input type="checkbox" id="advancedPayloadsInput" onclick="setAdvancedPayloads(this.checked)">
+                        <p id="showAdvancedPayloads">Show Advanced Payloads</p>
+                    </label>
+                </div>
+                <div class="flex">
+                    <label id="autoJbOption" class="flex items-center text-white/80">
+                        <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked); syncAutoJbUI(this.checked);">
+                        <p id="autoJbText">Auto Jailbreak</p>
+                    </label>
+
+                    <div id="autoJbTimer">
+                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                            onclick="changeAutoJbTimer('+')" aria-label="Increase delay">+</button>
+                        <p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>s</span></p>
+                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                            onclick="changeAutoJbTimer('-')" aria-label="Decrease delay">-</button>
+                    </div>
+                </div>
+                <label id="autoJbContainer" class="flex items-center text-white/80">
+                    <input type="checkbox" id="autoJbRetry" onclick="setAutoJbRetry(this.checked)">
+                    <p id="autoJbRetryText">Auto-Retry Jailbreak</p>
+                </label>
+                <label id="reloadAfterJb" class="flex items-center text-white/80">
+                    <input type="checkbox" id="reloadAfterJbInput" onclick="setReloadAfterJb(this.checked)">
+                    <p id="reloadAfterJbText">Reload After a successful Jailbreak</p>
+                </label>
+                <label id="bareboneJBOption" class="flex items-center text-white/80">
+                    <input type="checkbox" id="bareboneJBInput" onclick="setBareboneJB(this.checked)">
+                    <p id="bareboneJB">Barebone Jailbreak Experience</p>
+                </label>
+            </div>
+            <button onclick="ipGuess()"
+                class="hidden bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="scanPayLoader">
+                Scan for payload loader server
+            </button>
+            <button onclick="shutdownServer()"
+                class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
+                id="shutdownServerBtn">
+                Shutdown Server
+            </button>
+            <button onclick="settingsPopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-settings">Close</button>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
+        id="choose-fanThreshold-overlay">
+        <div id="choose-fanThreshold" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-4">Fan Threshold</h2>
+            <div class="space-y-2 text-white/80">
+                <p>Sets the temperature threshold where the fan will kick into turbo.</p>
+            </div>
+            <div class="mt-6">
+                <h3 class="text-l font-bold mb-4">Select a temperature</h3>
+                <div class="flex justify-around gap-2 text-sm text-white/70 w-full">
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60" onclick="loadFanThreshold(this.id);">60°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="70" onclick="loadFanThreshold(this.id);">70°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="80" onclick="loadFanThreshold(this.id);">80°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="85" onclick="loadFanThreshold(this.id);">85°C</button>
+                </div>
+            </div>
+            <div id="defaultTempDiv" class="flex justify-center gap-2 flex-col">
+                <small class="text-center">&#8593;</small>
+                <small class="text-center" id="defaultTemp">Default</small>
+            </div>
+            <button onclick="chooseFanThreshold()"
+                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-fanChoose">Close</button>
+        </div>
+    </div>
+
+    <script>
+        if (typeof themePopup !== 'function') {
+            function themePopup() {}
+        }
+
+        function reportGlobalError(title, details) {
+            var errorConsole = document.getElementById('console');
+            if (!errorConsole) return;
+            if (errorConsole.textContent.trim() === '--') errorConsole.textContent = '';
+            var entry = document.createElement('span');
+            entry.style.color = '#f87171';
+            entry.style.whiteSpace = 'pre-wrap';
+            entry.textContent = title + '\n' + details + '\n\n';
+            errorConsole.appendChild(entry);
+        }
+
+        window.onerror = function (msg, url, lineno, colno, error) {
+            var stack = error && error.stack ? error.stack : 'No stack trace';
+            var details = 'URL: ' + url + '\nLine: ' + lineno + ', Col: ' + colno + '\n\n' + stack;
+            console.error('[onerror]', msg, url, lineno, colno, stack);
+            reportGlobalError('Error: ' + msg, details);
+            return true;
+        };
+
+        window.addEventListener('unhandledrejection', function (event) {
+            var reason = event.reason;
+            var msg = reason instanceof Error ? reason.message + '\n\nStack:\n' + reason.stack : String(reason);
+            console.error('[unhandledrejection]', reason);
+            reportGlobalError('Unhandled Promise Rejection:', msg);
+        });
+
+        var ua = navigator.userAgent;
+        var isPS4 = ua.indexOf("PlayStation 4") !== -1;
+        var is67x = ((ua.indexOf(" 6.70") !== -1) || (ua.indexOf(" 6.71") !== -1) || (ua.indexOf(" 6.72") !== -1));
+        window.entrypoint672_result = 0;
+        window.exploitsetup672_result = 0;
+
+        var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
+        if (isPS4 && is67x && jailbreakNow) {
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', './src/badhoist/672entrypoint.js', false);
+                xhr.send('');
+                if (xhr.status === 200) {
+                    eval.call(top.window, xhr.responseText);
+                }
+            } catch (e) {
+                console.error("Early entrypoint hook failed: " + e.message);
+            }
+        }
+
+        function syncAutoJbUI(checked) {
+            var quickToggle = document.getElementById('quickAutoJbToggle');
+            var modalToggle = document.getElementById('autoJb');
+            if (quickToggle) quickToggle.checked = !!checked;
+            if (modalToggle) modalToggle.checked = !!checked;
+        }
+
+        function setPayloadsDrawerOpen(open) {
+            var drawer = document.getElementById('payloadsDrawer');
+            var backdrop = document.getElementById('payloadsBackdrop');
+            var openBtn = document.getElementById('openPayloadsDrawerBtn');
+            if (!drawer || !backdrop) return;
+            if (open) {
+                drawer.classList.add('is-open');
+                drawer.setAttribute('aria-hidden', 'false');
+                backdrop.classList.remove('hidden');
+                backdrop.setAttribute('aria-hidden', 'false');
+                if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+            } else {
+                drawer.classList.remove('is-open');
+                drawer.setAttribute('aria-hidden', 'true');
+                backdrop.classList.add('hidden');
+                backdrop.setAttribute('aria-hidden', 'true');
+                if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+    </script>
+    <script src="./includes/js/storage.js"></script>
+    <script src="./includes/js/testMode.js"></script>
+    <script src="./includes/js/firmware.js"></script>
+    <script src="./includes/js/utilities.js"></script>
+    <script src="./includes/js/HENs.js"></script>
+    <script src="./includes/js/checkFw.js"></script>
+    <script id="main-logic-loader">
+        (function () {
+            var isModern = 'noModule' in document.createElement('script');
+            var scriptPath = isModern ? './includes/js/jailbreak.js' : './includes/js/jailbreak-legacy.js';
+            document.write('<script src="' + scriptPath + '"><\/script>');
+        })();
+    </script>
+    <script src="./includes/js/initial.js"></script>
+    <script src="./includes/js/cache.js"></script>
+    <script src="./includes/js/deliverPayload.js"></script>
+    <script src="./includes/js/payloadsList.js"></script>
+    <script src="./includes/js/design.js"></script>
+    <script src="./includes/js/language.js"></script>
+    <script src="./includes/js/autoJbRetry.js"></script>
+    <script src="./includes/js/events.js"></script>
+    <script src="./includes/js/payloadsHandler.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.abortLoading) return;
+            if (typeof loadSettings === 'function') {
+                loadSettings();
+            }
+            var savedAutoJb = (typeof storage !== 'undefined') ? storage.getBoolean('autoJb', false) : false;
+            syncAutoJbUI(savedAutoJb);
+
+            var openBtn = document.getElementById('openPayloadsDrawerBtn');
+            var closeBtn = document.getElementById('closePayloadsDrawerBtn');
+            var backdrop = document.getElementById('payloadsBackdrop');
+            if (openBtn) openBtn.addEventListener('click', function () { setPayloadsDrawerOpen(true); });
+            if (closeBtn) closeBtn.addEventListener('click', function () { setPayloadsDrawerOpen(false); });
+            if (backdrop) backdrop.addEventListener('click', function () { setPayloadsDrawerOpen(false); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') setPayloadsDrawerOpen(false);
+            });
+        });
+    </script>
+</body>
+
+</html>
