@@ -1,0 +1,209 @@
+#ps-logo {
+    fill: #38bdf8 !important;
+}
+
+#initial-screen.compact {
+    background-color: transparent !important;
+}
+
+input[type="radio"]:checked {
+    border: none;
+    background: #ec4899;
+}
+
+.fwSelected {
+    border-radius: 5px;
+    background-color: #2563eb;
+    color: white;
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #38bdf8;
+    border-radius: 10px;
+}
+
+/* Synthwave / Sunset Neon Palette */
+.synthwave-body {
+    background: radial-gradient(circle at 50% 24%, rgba(251, 146, 60, 0.22), transparent 36%),
+                radial-gradient(circle at 50% 34%, rgba(236, 72, 153, 0.20), transparent 52%),
+                linear-gradient(180deg, #130c29 0%, #1d123a 52%, #0e1326 100%);
+    color: #f8fafc;
+}
+
+.synthwave-topbar {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 14px;
+}
+
+.synthwave-drawer-trigger {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #e0f2fe;
+}
+
+.synthwave-drawer-trigger:hover {
+    background: rgba(56, 189, 248, 0.16);
+}
+
+.synthwave-sun-ring {
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, rgba(236, 72, 153, 0.24) 55%, transparent 72%);
+    border: 1px solid rgba(244, 114, 182, 0.35);
+}
+
+.synthwave-ring-core {
+    background: rgba(15, 23, 42, 0.78);
+    border: 2px solid rgba(56, 189, 248, 0.75);
+    box-shadow: 0 0 0 6px rgba(236, 72, 153, 0.22);
+}
+
+.synthwave-cta-label {
+    color: #e0f2fe;
+}
+
+.synthwave-hen-pill {
+    background: rgba(15, 23, 42, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.synthwave-status-dock {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #e2e8f0;
+}
+
+.synthwave-sep {
+    color: rgba(244, 114, 182, 0.85);
+}
+
+.synthwave-stat-btn {
+    color: #7dd3fc;
+}
+
+.synthwave-footer {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+}
+
+.synthwave-led-ok {
+    background: #34d399;
+}
+
+.synthwave-led-warn {
+    background: #fbbf24;
+}
+
+.synthwave-drawer {
+    background: #111827;
+    border-left: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+html[dir="rtl"] .synthwave-drawer {
+    border-left: none;
+    border-right: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.synthwave-close-btn {
+    background: rgba(31, 41, 55, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f8fafc;
+}
+
+.synthwave-cache-screen {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 16px;
+}
+
+/* Payloads categories colors */
+.category-tools {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: none !important;
+}
+
+.category-advanced {
+    background-color: rgba(246, 92, 97, 0.2);
+    color: #fa8b96;
+}
+
+.category-linux {
+    background-color: rgba(139, 92, 246, 0.2);
+    color: #a78bfa;
+    border: none !important;
+}
+
+.category-homebrew {
+    background-color: #354a42 !important;
+    color: #81b29a !important;
+    border: none !important;
+}
+
+/* Background Colors */
+.bg-gray-900 { background-color: #111827; }
+.bg-gray-800 { background-color: #1f2937; }
+.bg-gray-700 { background-color: #374151; }
+.bg-gray-700\/60 { background-color: rgba(55, 65, 81, 0.6); }
+.bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+.bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+.bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
+.bg-yellow-600 { background-color: rgb(202, 139, 4); }
+.bg-yellow-700 { background-color: rgb(161, 98, 7); }
+.bg-blue-600 { background-color: #2563eb; }
+.bg-red-600 { background-color: #dc2626; }
+.bg-red-700 { background-color: #901717; }
+.bg-gray-50 { background-color: #f9fafb; }
+
+/* Text Colors */
+.text-white { color: #ffffff; }
+.text-white\/70 { color: rgba(255, 255, 255, 0.7); }
+.text-white\/80 { color: rgba(255, 255, 255, 0.8); }
+.text-white\/90 { color: rgba(255, 255, 255, 0.9); }
+.text-yellow-200 { color: #fde68a; }
+.text-yellow-200\/80 { color: rgba(253, 230, 138, 0.8); }
+.text-gray-600 { color: #4b5563; }
+.text-blue-500 { color: #38bdf8; }
+
+/* Borders */
+.border { border-width: 1px; border-style: solid; border-color: currentColor; }
+.border-2 { border-width: 2px; border-style: solid; border-color: currentColor; }
+.border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+.border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+.border-blue-500 { border-color: #38bdf8; }
+.border-yellow-500\/50 { border-color: rgba(234, 179, 8, 0.5); }
+.border-transparent { border-color: transparent; }
+.border-gray-200 { border-color: #e5e7eb; }
+.border-gray-700 { border-color: #374151; }
+
+/* Hover States */
+.hover\:bg-gray-700:hover { background-color: #374151; }
+.hover\:text-white:hover { color: #ffffff; }
+.hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.1); }
+.hover\:bg-blue-700:hover { background-color: #1d4ed8; }
+.hover\:text-gray-600:hover { color: #4b5563; }
+.hover\:border-gray-300:hover { border-color: #d1d5db; }
+.hover\:bg-blue-500\/40:hover { background-color: rgba(56, 189, 248, 0.35); }
+
+/* Focus States */
+.focus-within\:border-blue-500:focus-within { border-color: #38bdf8; }
+.focus\:ring-2:focus { box-shadow: 0 0 0 2px #7dd3fc; }
+.focus\:ring-blue-400:focus { box-shadow: 0 0 0 2px #7dd3fc; }
+.accent-blue-500 { accent-color: #38bdf8; }
+
+.tabs ul { border-color: #374151; }
+.tabs button { border-color: transparent; color: rgba(255, 255, 255, 0.8); }
+.tabs button[aria-selected="true"] {
+    border-color: #38bdf8;
+    color: #38bdf8;
+    border-bottom: 1px solid #38bdf8;
+}
+.tabs button:not([aria-selected="true"]):hover {
+    color: #cbd5e1;
+    border-color: #64748b;
+}
