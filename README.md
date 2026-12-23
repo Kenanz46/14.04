@@ -1,7 +1,6 @@
 # 𝔽𝕦𝕔𝕜𝕚𝕟𝕘𝔽𝕒𝕤𝕥
-# PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host
-# PS5 UP-TO 13.60 Host
-### Matrix Theme Edition by **The Bunny (`^w^`)**
+# PS4 [5.05] 7.00 - 14.04 FW GoldHEN Host
+### Designed by **The Bunny (`^w^`)**
 
 > *"Wake up, Neo... Follow the white rabbit."*
 
@@ -9,26 +8,23 @@
 
 ## Overview
 
-A custom **PS4 GoldHEN WebKit Exploit Host** designed with a dark **Matrix** visual identity, smooth rift transition effects, and firmware-aware routing for **5.05** to **14.02**.
+A custom **PS4 GoldHEN WebKit Exploit Host** designed with a lightweight visual theme, smooth effects.
 
-* **Live Host:** `https://kenanz46.github.io/fast/`
-* **Core Experience:** Clean Matrix interface, and `GodMode` multi-firmware payload execution.
+* **Live Host:** `https://kenanz46.github.io/14.04/`
+* **Core Experience:** Clean webage interface, and `GodMode` multi-firmware payload execution.
 * **Offline Support:** Dedicated one for all firmware cache for offline browser usage.
 
 ---
 
 ## Supported Firmware
 
-> `PS4` **5.05 – 5.07** · **7.00 – 8.52** · **9.00 – 9.60** · **10.00 – 11.02** · **11.50 – 11.52** · **12.00 – 14.02**
-
-> `PS5` **UP-TO 13.60**
-
+> `PS4` **5.05 – 5.07** · **7.00 – 8.52** · **9.00 – 9.60** · **10.00 – 11.02** · **11.50 – 11.52** · **12.00 – 14.02** · **14.04**
 
 ## Key Features
 
-* **Theme:** Animated Matrix streams.
-* **Manual:** Trigger manually with **BREACH - START** (persisted via `localStorage` and cookie).
-* **Lightweight Assets:** Stripped of unnecessary clutter to keep loading fast and focused on exploit execution.
+* **Theme:** cool and lightweight.
+* **Manual:** Trigger manually or auto mode if you like.
+* **Lightweight Assets:** Stripped of unnecessary stuff to keep loading fast and focused on exploit execution.
 
 ---
 
