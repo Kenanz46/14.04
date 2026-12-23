@@ -23,6 +23,7 @@ A custom **PS4 GoldHEN WebKit Exploit Host** designed with a lightweight visual 
 ## Key Features
 
 * **Theme:** cool and lightweight.
+* **Main_Payload:** `GoldHen` + `PS4HEN` + `NexHEN`.
 * **Manual:** Trigger manually or auto mode if you like.
 * **Lightweight Assets:** Stripped of unnecessary stuff to keep loading fast and focused on exploit execution.
 
